@@ -5,12 +5,12 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 /* ─────────────────────────────────────────────────────────────
-   Elevation Studio × HomeCare™ — 10% Executive Privilege Card
+   Elevation Studio × HomeCare™ — Executive Privilege Card
    Header Image · Label Tag · Generous Left/Right Padding
    Official Partner Link: www.homecare.com.ng
 ───────────────────────────────────────────────────────────── */
 
-const PROMO_CODE = "HOMECARE10";
+const PROMO_CODE = "HOMECARE-VIP";
 const HOMECARE_URL = "https://www.homecare.com.ng";
 
 export function HomecareSmartPopup() {
@@ -44,7 +44,7 @@ export function HomecareSmartPopup() {
     sessionStorage.setItem("homecare_10_dismissed", "true");
   };
 
-  const whatsappMessage = `Hello Elevation Studio! I would like to claim the 10% discount using code [${PROMO_CODE}] via www.homecare.com.ng for my upcoming architectural design / HomeCare smart project.`;
+  const whatsappMessage = `Hello Elevation Studio! I am interested in discussing architectural design and HomeCare smart integrations for my upcoming residential build via www.homecare.com.ng.`;
   const whatsappUrl = `https://wa.me/2349119059859?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
@@ -65,7 +65,7 @@ export function HomecareSmartPopup() {
             <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0d0e14]/95 backdrop-blur-md border border-[var(--gold)]/40 shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:border-[var(--gold)] hover:shadow-[0_4px_25px_rgba(212,168,67,0.25)] transition-all">
               <span className="w-2 h-2 rounded-full bg-[var(--gold)] animate-pulse" />
               <span className="font-syne text-xs font-semibold text-white tracking-wide">
-                10% OFF ALL DESIGNS
+                SMART LIVING PARTNERSHIP
               </span>
               <span className="font-mono text-[10px] text-[var(--gold)] bg-[var(--gold)]/10 px-2 py-0.5 rounded border border-[var(--gold)]/30 font-bold">
                 {PROMO_CODE}
@@ -157,23 +157,23 @@ export function HomecareSmartPopup() {
 
                 {/* Headline */}
                 <h3 className="font-syne text-2xl sm:text-3xl font-extrabold tracking-tight text-white uppercase leading-tight mb-2">
-                  10% OFF ALL OUR <span className="text-[var(--gold)]">DESIGNS</span>
+                  SMART LIVING &amp; <span className="text-[var(--gold)]">ARCHITECTURE</span>
                 </h3>
 
                 {/* Subtitle */}
                 <p className="font-sans text-xs sm:text-sm text-white/70 leading-relaxed mb-5">
-                  Planning a modern bungalow, luxury duplex, or smart residential build? Enjoy a flat 10% discount applied to all architectural packages and HomeCare smart integrations.
+                  Planning a modern bungalow, luxury duplex, or smart residential build? Connect your architectural drawings with turnkey HomeCare smart home integrations.
                 </p>
 
                 {/* 4 Clear Design Inclusions */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5">
                   <div className="flex items-center gap-2 px-3 py-2 rounded-none bg-white/[0.03] border border-white/5 text-xs text-white/80">
                     <span className="text-[var(--gold)] font-bold">✓</span>
-                    <span>Bungalow & Duplex Designs</span>
+                    <span>Bungalow &amp; Duplex Designs</span>
                   </div>
                   <div className="flex items-center gap-2 px-3 py-2 rounded-none bg-white/[0.03] border border-white/5 text-xs text-white/80">
                     <span className="text-[var(--gold)] font-bold">✓</span>
-                    <span>3D Realistic Renders & Walkthroughs</span>
+                    <span>3D Realistic Renders &amp; Walkthroughs</span>
                   </div>
                   <div className="flex items-center gap-2 px-3 py-2 rounded-none bg-white/[0.03] border border-white/5 text-xs text-white/80">
                     <span className="text-[var(--gold)] font-bold">✓</span>
@@ -189,7 +189,7 @@ export function HomecareSmartPopup() {
                 <div className="flex items-center justify-between p-3.5 rounded-none bg-black/70 border border-[var(--gold)]/35 mb-5">
                   <div>
                     <span className="font-mono text-[9px] uppercase tracking-wider text-white/50 block">
-                      Use Promo Code
+                      Access Pass Code
                     </span>
                     <span className="font-mono text-lg font-bold text-[var(--gold)] tracking-widest">
                       {PROMO_CODE}
@@ -216,7 +216,7 @@ export function HomecareSmartPopup() {
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
                     </svg>
-                    CLAIM 10% ON WHATSAPP
+                    DISCUSS PROJECT ON WHATSAPP
                   </a>
 
                   {/* Secondary: Start Design Brief */}
