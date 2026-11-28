@@ -296,18 +296,13 @@ Please let me know your consultation schedule and formal quotation.`
                         {isSelected ? "✓" : "○"}
                       </span>
                       <span>{typ.name}</span>
-                      <div className="flex flex-col items-end text-right">
-                        <span className={`text-[9.5px] line-through ${isSelected ? "text-neutral-800" : "text-white/40"}`}>
-                          Std: {formatCompactPrice(typ.priceNgn, typ.priceUsd)}
-                        </span>
-                        <span
-                          className={`font-mono text-[11px] font-bold ${
-                            isSelected ? "text-neutral-900" : "text-[var(--gold)]"
-                          }`}
-                        >
-                          From {formatCompactPrice(Math.round(typ.priceNgn * 0.9), Math.round(typ.priceUsd * 0.9))}
-                        </span>
-                      </div>
+                      <span
+                        className={`font-mono text-[11px] font-bold ${
+                          isSelected ? "text-neutral-900" : "text-[var(--gold)]"
+                        }`}
+                      >
+                        From {formatCompactPrice(typ.priceNgn, typ.priceUsd)}
+                      </span>
                     </button>
                   );
                 })}
@@ -368,7 +363,7 @@ Please let me know your consultation schedule and formal quotation.`
                                 isAdded ? "text-emerald-400" : "text-[var(--gold)]"
                               }`}
                             >
-                              + {addon.priceFormatted}
+                              {addon.priceFormatted}
                             </span>
                             <span className="text-[8.5px] uppercase font-mono text-[var(--gold)] font-semibold">
                               Discussable
