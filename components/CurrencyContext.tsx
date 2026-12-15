@@ -4,102 +4,81 @@ import React, { createContext, useContext, useState, useEffect, type ReactNode }
 
 export type Currency = "NGN" | "USD" | "GBP";
 
-export const PRICING_NOTE =
-  "All prices are discussable. Final project fees are determined through consultation and agreement on project scope.";
+export const PRICING_DISCLAIMER =
+  "Project fees are determined by project scope, scale, technical requirements, deliverables and engagement complexity. Contact our team for a tailored proposal.";
+
+export type B2BPackageId = 1 | 2 | 3 | 4;
+export type B2CPackageId = "concept" | "architecture" | "masterplan" | "luxury";
 
 export interface FormattedTierPrice {
   standard: string;
   discounted: string;
-  discountRate: string;
-  isDiscussable: boolean;
+  isCustomQuote?: boolean;
 }
 
 interface CurrencyContextType {
   currency: Currency;
   setCurrency: (c: Currency) => void;
   pricingNote: string;
-  formatPrice: (pkgId: 1 | 2 | 3 | 4) => {
+  formatAmount: (ngnAmount: number) => string;
+  formatPrice: (pkgId: B2BPackageId) => {
     min: string;
     max: string;
     standard: string;
     discounted: string;
   };
-  formatResidentialPrice: (resPkgId: "architecture" | "masterplan" | "concept") => string;
-  formatResidentialTier: (resPkgId: "architecture" | "masterplan" | "concept") => FormattedTierPrice;
+  formatResidentialPrice: (resPkgId: B2CPackageId) => string;
+  formatResidentialTier: (resPkgId: B2CPackageId) => FormattedTierPrice;
 }
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 
-// USD Anchor Base Prices (Global Standard)
-// Calibrated to align with ₦500K, ₦1.5M, ₦5M, and ₦15M at standard baseline rate
-// and float upwards smoothly as the Dollar climbs.
-const BASE_PRICES_USD = {
-  1: { min: 190, isInvestment: false },
-  2: { min: 565, isInvestment: false },
-  3: { min: 1880, isInvestment: true },
-  4: { min: 5650, isInvestment: true },
+// Authoritative NGN Starting Prices
+export const B2B_BASE_NGN: Record<B2BPackageId, number> = {
+  1: 750_000,    // Foundation
+  2: 2_000_000,  // Structure
+  3: 6_000_000,  // Elevation
+  4: 18_000_000, // Master Plan
 };
 
-const RESIDENTIAL_BASE_USD = {
-  concept: 225,
-  architecture: 300, // Bungalow Villa baseline: ₦400K ($300 / £225)
-  masterplan: 3380,
+export const B2C_BASE_NGN: Record<Exclude<B2CPackageId, "luxury">, number> = {
+  concept: 750_000,      // Concept & Space Planning
+  architecture: 1_500_000, // Residential Architecture
+  masterplan: 4_500_000,   // Residential Masterplan
 };
 
-// Executive Smart Rounding for Naira
-// Keeps the pricing looking prestigious, clean, and architectural without awkward decimals
-function formatNaira(value: number): string {
-  if (value < 1000000) {
-    // Round to nearest ₦50K
-    const rounded = Math.round(value / 50000) * 50000;
-    const inK = Math.round(rounded / 1000);
-    return `₦${inK}K`;
-  } else if (value < 10000000) {
-    // Round to nearest ₦100K
-    const rounded = Math.round(value / 100000) * 100000;
-    const inM = rounded / 1000000;
-    const mStr = Number.isInteger(inM) ? inM.toString() : inM.toFixed(1);
-    return `₦${mStr}M`;
-  } else {
-    // Round to nearest ₦500K for high-tier investments
-    const rounded = Math.round(value / 500000) * 500000;
-    const inM = rounded / 1000000;
-    const mStr = Number.isInteger(inM) ? inM.toString() : inM.toFixed(1);
-    return `₦${mStr}M`;
-  }
+function formatNairaExact(value: number): string {
+  return `₦${value.toLocaleString("en-NG")}`;
 }
 
-// Visual smart rounding for USD & GBP
 function roundForeign(value: number): number {
   if (value < 1000) {
-    return Math.round(value / 50) * 50;
+    return Math.round(value / 25) * 25;
   } else if (value < 10000) {
-    return Math.round(value / 100) * 100;
+    return Math.round(value / 50) * 50;
   } else {
-    return Math.round(value / 500) * 500;
+    return Math.round(value / 250) * 250;
   }
 }
 
-const CACHE_KEY = "elevation_fx_rates_usd_v1";
+const CACHE_KEY = "elevation_fx_rates_usd_v2";
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
-  // Default to NGN so Nigerian clients immediately see clean domestic pricing
   const [currency, setCurrency] = useState<Currency>("NGN");
   const [rates, setRates] = useState({
-    NGN: 1330, // Calibrated fallback baseline
-    GBP: 0.75, // USD to GBP fallback
+    NGN: 1500, // Fallback NGN per 1 USD
+    GBP: 0.78, // Fallback GBP per 1 USD
   });
 
   useEffect(() => {
-    // Check cached rates first for zero-latency load
     let timer: NodeJS.Timeout | undefined;
     try {
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (parsed && parsed.timestamp && Date.now() - parsed.timestamp < CACHE_TTL_MS) {
-          if (parsed.rates && parsed.rates.NGN && parsed.rates.GBP) {
+        if (parsed?.timestamp && Date.now() - parsed.timestamp < CACHE_TTL_MS) {
+          if (parsed.rates?.NGN && parsed.rates?.GBP) {
             timer = setTimeout(() => {
               setRates(parsed.rates);
             }, 0);
@@ -110,7 +89,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         }
       }
     } catch {
-      // Ignore localStorage errors (e.g. incognito/SSR)
+      // Ignore localStorage errors
     }
 
     const fetchRates = async () => {
@@ -119,121 +98,75 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
         if (!res.ok) throw new Error("Failed to fetch USD exchange rates");
         const data = await res.json();
 
-        if (data && data.result === "success" && data.rates) {
+        if (data?.result === "success" && data.rates) {
           const liveNGN = data.rates.NGN;
           const liveGBP = data.rates.GBP;
 
-          // Sanity check to prevent anomalous data from breaking visuals
           if (liveNGN >= 800 && liveNGN <= 4000 && liveGBP >= 0.4 && liveGBP <= 1.5) {
             const newRates = { NGN: liveNGN, GBP: liveGBP };
             setRates(newRates);
-
             try {
               localStorage.setItem(
                 CACHE_KEY,
-                JSON.stringify({
-                  timestamp: Date.now(),
-                  rates: newRates,
-                })
+                JSON.stringify({ timestamp: Date.now(), rates: newRates })
               );
             } catch {
-              // Ignore localStorage quota/private mode errors
+              // Ignore write errors
             }
           }
         }
-      } catch (err) {
-        console.warn("Using offline fallback exchange rates for Elevation Studio:", err);
+      } catch {
+        // Use fallback rates silently
       }
     };
 
     fetchRates();
   }, []);
 
-  const formatPrice = (pkgId: 1 | 2 | 3 | 4) => {
-    const base = BASE_PRICES_USD[pkgId];
-    const prefix = base.isInvestment ? "Investment from " : "From ";
-
+  const formatAmount = (ngnAmount: number): string => {
+    if (ngnAmount <= 0) return "Custom Quotation";
     if (currency === "NGN") {
-      const standardNgn = base.min * rates.NGN;
-      const standardStr = `${prefix}${formatNaira(standardNgn)}`;
-      return {
-        min: standardStr,
-        max: "",
-        standard: standardStr,
-        discounted: standardStr,
-      };
+      return formatNairaExact(ngnAmount);
     }
-
+    const usdAmount = ngnAmount / rates.NGN;
     if (currency === "USD") {
-      const standardStr = `${prefix}$${roundForeign(base.min).toLocaleString("en-US")}`;
-      return {
-        min: standardStr,
-        max: "",
-        standard: standardStr,
-        discounted: standardStr,
-      };
+      return `$${roundForeign(usdAmount).toLocaleString("en-US")}`;
     }
+    const gbpAmount = usdAmount * rates.GBP;
+    return `£${roundForeign(gbpAmount).toLocaleString("en-US")}`;
+  };
 
-    // GBP
-    const standardGbp = roundForeign(base.min * rates.GBP);
-    const standardStr = `${prefix}£${standardGbp.toLocaleString("en-US")}`;
+  const formatPrice = (pkgId: B2BPackageId) => {
+    const ngn = B2B_BASE_NGN[pkgId];
+    const formatted = `Starting from ${formatAmount(ngn)}`;
     return {
-      min: standardStr,
+      min: formatted,
       max: "",
-      standard: standardStr,
-      discounted: standardStr,
+      standard: formatted,
+      discounted: formatted,
     };
   };
 
-  const formatResidentialPrice = (resPkgId: "architecture" | "masterplan" | "concept") => {
-    const baseUsd = RESIDENTIAL_BASE_USD[resPkgId];
-
-    if (currency === "NGN") {
-      const ngnValue = baseUsd * rates.NGN;
-      return `From ${formatNaira(ngnValue)}`;
+  const formatResidentialPrice = (resPkgId: B2CPackageId) => {
+    if (resPkgId === "luxury") {
+      return "Custom Quotation";
     }
-
-    if (currency === "USD") {
-      return `From $${roundForeign(baseUsd).toLocaleString("en-US")}`;
-    }
-
-    // GBP
-    const gbpValue = baseUsd * rates.GBP;
-    return `From £${roundForeign(gbpValue).toLocaleString("en-US")}`;
+    return `Starting from ${formatAmount(B2C_BASE_NGN[resPkgId])}`;
   };
 
-  const formatResidentialTier = (resPkgId: "architecture" | "masterplan" | "concept"): FormattedTierPrice => {
-    const baseUsd = RESIDENTIAL_BASE_USD[resPkgId];
-
-    if (currency === "NGN") {
-      const standardNgn = baseUsd * rates.NGN;
-      const formatted = `From ${formatNaira(standardNgn)}`;
+  const formatResidentialTier = (resPkgId: B2CPackageId): FormattedTierPrice => {
+    if (resPkgId === "luxury") {
       return {
-        standard: formatted,
-        discounted: formatted,
-        discountRate: "",
-        isDiscussable: true,
+        standard: "Custom Quotation",
+        discounted: "Custom Quotation",
+        isCustomQuote: true,
       };
     }
-
-    if (currency === "USD") {
-      const formatted = `From $${roundForeign(baseUsd).toLocaleString("en-US")}`;
-      return {
-        standard: formatted,
-        discounted: formatted,
-        discountRate: "",
-        isDiscussable: true,
-      };
-    }
-
-    // GBP
-    const standardGbp = roundForeign(baseUsd * rates.GBP);
-    const formatted = `From £${standardGbp.toLocaleString("en-US")}`;
+    const formatted = `Starting from ${formatAmount(B2C_BASE_NGN[resPkgId])}`;
     return {
       standard: formatted,
       discounted: formatted,
-      discountRate: "",
-      isDiscussable: true,
+      isCustomQuote: false,
     };
   };
 
@@ -242,7 +175,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
       value={{
         currency,
         setCurrency,
-        pricingNote: PRICING_NOTE,
+        pricingNote: PRICING_DISCLAIMER,
+        formatAmount,
         formatPrice,
         formatResidentialPrice,
         formatResidentialTier,

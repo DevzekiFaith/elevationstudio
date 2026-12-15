@@ -106,14 +106,16 @@ export async function generateBriefPDF(data: BriefData): Promise<Buffer> {
 
       const getPackagePriceRange = (pkgId: string): string => {
         switch (pkgId) {
-          case "1": return "From ₦500K · Discussable";
-          case "2": return "From ₦1.5M · Discussable";
-          case "3": return "Investment from ₦5M · Discussable";
-          case "4": return "Investment from ₦15M · Discussable";
-          case "res-concept": return "From ₦600K · Discussable";
-          case "res-arch": return "From ₦1.5M · Discussable";
-          case "res-master": return "From ₦4.5M · Discussable";
-          default: return "Custom Quote · Discussable";
+          case "1": return "Starting from ₦750,000";
+          case "2": return "Starting from ₦2,000,000";
+          case "3": return "Starting from ₦6,000,000";
+          case "4": return "Starting from ₦18,000,000";
+          case "res-concept": return "Starting from ₦750,000";
+          case "res-arch": return "Starting from ₦1,500,000";
+          case "res-master": return "Starting from ₦4,500,000";
+          case "res-luxury": return "Custom Quotation";
+          case "corp-custom": return "Custom Proposal";
+          default: return "Custom Quotation";
         }
       };
 
@@ -254,7 +256,7 @@ export async function generateBriefPDF(data: BriefData): Promise<Buffer> {
       doc.fillColor(muted)
         .font("Helvetica")
         .fontSize(8)
-        .text("Elevation Studio © 2026. All rights reserved.", 50, 770, { align: "center", width: 495.28 });
+        .text("Elevation Studio · A Zhu Cheng Group Company · © 2026 All rights reserved.", 50, 770, { align: "center", width: 495.28 });
 
       doc.end();
     } catch (err) {

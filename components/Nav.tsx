@@ -1,18 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Magnetic } from "@/components/Magnetic";
-import { ReviewModal } from "@/components/ReviewModal";
 import { CurrencyToggle } from "@/components/CurrencyToggle";
 import { useCart } from "@/components/cart/CartContext";
 import { CartTrolleyIcon } from "@/components/cart/CartTrolleyIcon";
 
+const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Residential", href: "/residential" },
+  { label: "Corporate", href: "/corporate" },
+  { label: "Portfolio", href: "/renders" },
+  { label: "Process", href: "/process" },
+  { label: "Contact", href: "/contact" },
+];
+
 export function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const { openCart, itemCount } = useCart();
@@ -26,21 +37,18 @@ export function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "unset";
+    return () => {
+      document.body.style.overflow = "unset";
+    };
   }, [mobileMenuOpen]);
 
-  const navItems = [
-    { label: "Divisions", href: "#divisions" },
-    { label: "Portfolio", href: "#renders" },
-    { label: "Flagship Pack", href: "#flagship" },
-    { label: "Build Scope", href: "#build-project" },
-    { label: "B2B & B2C", href: "#solutions" },
-    { label: "Client Stories", href: "#testimonials" },
-    { label: "Location", href: "#location" },
-  ];
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname?.startsWith(href);
+  };
 
   return (
     <>
-      {/* ─── Modern Floating Navigation Header ─── */}
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -50,17 +58,17 @@ export function Nav() {
         <div
           className={`
             w-full max-w-[1560px] mx-auto pointer-events-auto
-            grid grid-cols-[auto_1fr_auto] items-center
-            px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 lg:py-3.5
-            rounded-none transition-all duration-500
+            grid grid-cols-[auto_1fr_auto] items-center gap-2 lg:gap-3
+            px-3.5 sm:px-5 lg:px-5 xl:px-8 py-2.5 sm:py-3 lg:py-3.5
+            rounded-none transition-all duration-500 border border-white/[0.06]
             ${
               scrolled || mobileMenuOpen
                 ? "bg-[#09090d]/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
-                : "bg-[#060608]/80 backdrop-blur-md shadow-lg"
+                : "bg-[#060608]/85 backdrop-blur-md shadow-lg"
             }
           `}
         >
-          {/* Logo Section */}
+          {/* Brand Mark */}
           <Link
             href="/"
             className="flex items-center gap-2 group shrink-0"
@@ -72,98 +80,102 @@ export function Nav() {
             </span>
           </Link>
 
-          {/* Navigation Links with sliding background highlight */}
-          <div className="hidden lg:flex items-center justify-center">
-            <ul 
-              className="relative flex items-center gap-1 p-1 bg-white/[0.03] rounded-none"
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center justify-center">
+            <ul
+              className="relative flex items-center gap-0.5 p-1 bg-white/[0.03] rounded-none"
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              {navItems.map((item, idx) => (
-                <li key={item.label} className="relative">
-                  <a
+              {NAV_ITEMS.map((item, idx) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={item.href} className="relative">
+                    <Link
+                      href={item.href}
+                      className="relative z-10 block px-2.5 py-1.5 font-mono text-[10px] font-medium tracking-widest uppercase transition-colors duration-300 whitespace-nowrap"
+                      style={{
+                        color: active
+                          ? "var(--gold)"
+                          : hoveredIndex === idx
+                            ? "var(--white)"
+                            : "var(--white-dim)",
+                      }}
+                      onMouseEnter={() => setHoveredIndex(idx)}
+                    >
+                      {item.label}
+                    </Link>
+
+                    <AnimatePresence>
+                      {hoveredIndex === idx && (
+                        <motion.span
+                          layoutId="nav-hover-pill"
+                          className="absolute inset-0 bg-white/5 rounded-none z-0"
+                          initial={{ opacity: 0, scale: 0.95 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.95 }}
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </AnimatePresence>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {/* Tablet Condensed Navigation (lg to xl) */}
+          <nav aria-label="Tablet Navigation" className="hidden lg:flex xl:hidden items-center justify-center">
+            <ul className="flex items-center gap-1 p-1 bg-white/[0.03]">
+              {NAV_ITEMS.filter((i) => i.href !== "/").map((item) => (
+                <li key={item.href}>
+                  <Link
                     href={item.href}
-                    className="relative z-10 block px-2.5 xl:px-3 py-1.5 font-mono text-[10px] font-medium tracking-widest uppercase transition-colors duration-300 rounded-none"
-                    style={{
-                      color: hoveredIndex === idx ? "var(--white)" : "var(--white-dim)"
-                    }}
-                    onMouseEnter={() => setHoveredIndex(idx)}
+                    className={`block px-2 py-1.5 font-mono text-[9.5px] tracking-wider uppercase transition-colors whitespace-nowrap ${
+                      isActive(item.href) ? "text-[var(--gold)]" : "text-white/70 hover:text-white"
+                    }`}
                   >
                     {item.label}
-                  </a>
-
-                  {/* Animated sliding background pill */}
-                  <AnimatePresence>
-                    {hoveredIndex === idx && (
-                      <motion.span
-                        layoutId="nav-hover-pill"
-                        className="absolute inset-0 bg-white/5 rounded-none z-0"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30
-                        }}
-                      />
-                    )}
-                  </AnimatePresence>
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Actions / CTA Section */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3 shrink-0">
-            {/* Desktop Currency Toggle */}
+          {/* Actions */}
+          <div className="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0">
             <div className="hidden sm:block">
               <CurrencyToggle />
             </div>
 
-            {/* Interactive Scope Cart Trigger Button */}
-            <Magnetic strength={0.15}>
-              <button
-                type="button"
-                onClick={openCart}
-                className="px-3 sm:px-3.5 py-1.5 sm:py-2 bg-white/[0.04] hover:bg-[var(--gold)] text-white hover:text-black rounded-none font-mono text-[11px] sm:text-xs tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer group shadow-sm"
-                title="Open Project Scope Cart"
-              >
-                <CartTrolleyIcon className={`w-3.5 h-3.5 transition-colors ${itemCount > 0 ? "text-emerald-400 group-hover:text-black" : "text-[var(--gold)] group-hover:text-black"}`} />
-                <span className="hidden min-[400px]:inline">Cart</span>
-                <span className={`w-5 h-5 rounded-none text-[10px] flex items-center justify-center transition-all ${
-                  itemCount > 0
-                    ? "bg-emerald-500 text-black font-black shadow-[0_0_12px_rgba(16,185,129,0.5)]"
-                    : "bg-[var(--gold)] group-hover:bg-black text-black group-hover:text-[var(--gold)] font-bold"
-                }`}>
-                  {itemCount}
-                </span>
-              </button>
-            </Magnetic>
-
-            {/* Desktop Buttons */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            {itemCount > 0 && (
               <Magnetic strength={0.15}>
                 <button
                   type="button"
-                  onClick={() => setReviewModalOpen(true)}
-                  className="px-3 py-1.5 bg-white/5 hover:bg-[var(--gold)]/10 text-white hover:text-[var(--gold)] rounded-none font-mono text-[10px] tracking-wider transition-all duration-300"
-                  title="Submit a verified client review"
+                  onClick={openCart}
+                  className="px-3 py-1.5 bg-white/[0.04] hover:bg-[var(--gold)] text-white hover:text-black rounded-none font-mono text-[10px] tracking-wider transition-all duration-300 flex items-center gap-1.5 cursor-pointer group"
+                  title="Open Selected Scope"
                 >
-                  Review Us
+                  <CartTrolleyIcon className="w-3.5 h-3.5 text-emerald-400 group-hover:text-black transition-colors" />
+                  <span className="w-4 h-4 bg-emerald-500 text-black font-black text-[10px] flex items-center justify-center">
+                    {itemCount}
+                  </span>
                 </button>
               </Magnetic>
+            )}
 
+            <div className="hidden lg:flex items-center">
               <Magnetic strength={0.2}>
-                <a
-                  href="#build-project"
-                  className="px-3.5 py-1.5 bg-[var(--gold)] hover:bg-[var(--gold-bright)] text-[#060606] font-mono text-[10px] font-bold uppercase tracking-wider rounded-none transition-all duration-300 shadow-md shadow-[var(--gold)]/10 hover:scale-[1.02]"
+                <Link
+                  href="/contact"
+                  className="px-3.5 xl:px-4 py-2 bg-[var(--gold)] hover:bg-[var(--gold-bright)] text-[#060606] font-mono text-[10px] font-bold uppercase tracking-wider rounded-none transition-all duration-300 whitespace-nowrap"
                 >
-                  Build Scope →
-                </a>
+                  <span className="xl:hidden">Enquire →</span>
+                  <span className="hidden xl:inline">Start Consultation →</span>
+                </Link>
               </Magnetic>
             </div>
 
-            {/* Mobile / Tablet Toggle Button */}
+            {/* Mobile Menu Toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -180,7 +192,7 @@ export function Nav() {
         </div>
       </motion.header>
 
-      {/* ─── Modern Mobile Navigation Full-Screen Overlay ─── */}
+      {/* Mobile Navigation Overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -191,36 +203,37 @@ export function Nav() {
             className="fixed inset-0 z-[99] lg:hidden bg-[#060609]/98 backdrop-blur-2xl flex flex-col justify-between overflow-y-auto"
             style={{ paddingTop: "84px" }}
           >
-            {/* Nav links block */}
-            <div className="flex-1 flex flex-col items-center justify-center px-6 py-8">
-              <span className="font-mono text-[10px] tracking-[4px] text-[var(--gold)] uppercase mb-6 opacity-75">
-                STUDIO NAVIGATION
+            <div className="flex-1 flex flex-col items-center justify-center px-6 py-6">
+              <span className="font-mono text-[10px] tracking-[4px] text-[var(--gold)] uppercase mb-5 opacity-80">
+                ELEVATION STUDIO · ZHU CHENG GROUP
               </span>
-              <ul className="flex flex-col items-center gap-3 sm:gap-5 w-full max-w-md">
-                {navItems.map((item, index) => (
+              <ul className="flex flex-col items-center gap-2 sm:gap-3 w-full max-w-md">
+                {NAV_ITEMS.map((item, index) => (
                   <motion.li
-                    key={item.label}
-                    initial={{ opacity: 0, y: 15 }}
+                    key={item.href}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.06, duration: 0.35 }}
+                    transition={{ delay: index * 0.04, duration: 0.3 }}
                     className="w-full text-center"
                   >
-                    <a
+                    <Link
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="font-bebas block py-2 sm:py-3 text-2xl sm:text-3xl text-white hover:text-[var(--gold)] transition-colors tracking-widest"
+                      className={`font-bebas block py-1.5 text-2xl sm:text-3xl transition-colors tracking-widest ${
+                        isActive(item.href)
+                          ? "text-[var(--gold)]"
+                          : "text-white hover:text-[var(--gold)]"
+                      }`}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </motion.li>
                 ))}
               </ul>
             </div>
 
-            {/* Actions Section */}
-            <div className="shrink-0 px-6 sm:px-10 pb-10 pt-5 border-t border-white/5 bg-[#08080c]/60">
-              <div className="max-w-md mx-auto flex flex-col gap-3.5">
-                {/* Mobile Currency Switcher */}
+            <div className="shrink-0 px-6 sm:px-10 pb-8 pt-5 border-t border-white/5 bg-[#08080c]/70">
+              <div className="max-w-md mx-auto flex flex-col gap-3">
                 <div className="flex items-center justify-between px-2 pb-2 border-b border-white/10">
                   <span className="font-mono text-[10px] tracking-widest text-white/50 uppercase">
                     Currency
@@ -228,41 +241,26 @@ export function Nav() {
                   <CurrencyToggle />
                 </div>
 
-                {/* Mobile View Cart CTA Button */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openCart();
-                  }}
-                  className="w-full py-3.5 rounded-full bg-white text-black font-syne font-bold text-xs uppercase tracking-wider text-center shadow-lg transition-all flex items-center justify-center gap-2"
+                <Link
+                  href="/contact?type=residential"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3.5 bg-[var(--gold)] text-black font-syne font-bold text-xs uppercase tracking-wider text-center transition-all"
                 >
-                  <span>Open Scope Cart ({itemCount})</span>
-                  <span>→</span>
-                </button>
+                  Residential Design Consultation →
+                </Link>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setReviewModalOpen(true);
-                  }}
-                  className="w-full py-3 rounded-full bg-white/5 hover:bg-white/10 text-white font-mono text-xs tracking-wider uppercase border border-white/10 transition-all duration-300"
+                <Link
+                  href="/contact?type=corporate"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3 bg-white/5 hover:bg-white/10 text-white font-mono text-xs tracking-wider uppercase border border-white/10 text-center transition-all"
                 >
-                  Write Client Review
-                </button>
+                  Corporate Project Proposal →
+                </Link>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Review Modal */}
-      <ReviewModal
-        isOpen={reviewModalOpen}
-        onClose={() => setReviewModalOpen(false)}
-        initialTab="form"
-      />
     </>
   );
 }

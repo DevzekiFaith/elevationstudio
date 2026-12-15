@@ -101,20 +101,21 @@ export function WhatsAppButton() {
         </div>
       )}
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         <a
           href="https://instagram.com/elevationstudio.ng"
           target="_blank"
           rel="noopener noreferrer"
-          className="whatsapp-launcher bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] hover:opacity-95 text-white flex items-center gap-2 px-4 py-3 rounded-full shadow-2xl transition-all border border-white/20 cursor-pointer"
+          className="whatsapp-launcher bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] hover:opacity-95 text-white flex items-center justify-center gap-2 p-3 sm:px-4 sm:py-3 rounded-full shadow-2xl transition-all border border-white/20 cursor-pointer"
           title="Follow Elevation Studio on Instagram (@elevationstudio.ng)"
+          aria-label="Instagram (@elevationstudio.ng)"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
           </svg>
-          <span className="font-mono text-xs font-semibold tracking-wider">@elevationstudio.ng</span>
+          <span className="hidden sm:inline font-mono text-xs font-semibold tracking-wider">@elevationstudio.ng</span>
         </a>
 
         <button

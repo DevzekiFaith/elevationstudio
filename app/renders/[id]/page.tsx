@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RENDERS } from "@/lib/rendersData";
 import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { Magnetic } from "@/components/Magnetic";
@@ -220,6 +221,7 @@ export default async function RenderDetailPage({ params }: PageProps) {
         </section>
       </main>
 
+      <Footer />
       <WhatsAppButton />
     </>
   );

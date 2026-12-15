@@ -61,9 +61,17 @@ export function RenderGallery() {
                 HIGH-END <span className="text-[var(--gold)]">3D SPATIAL</span> CONCEPTS
               </h2>
             </div>
-            <p className="max-w-md font-sans text-xs sm:text-sm text-white/60 leading-relaxed font-light">
-              Interactive 3D visualization and architectural modeling for residential estates, modern plazas, and landmark destinations across Nigeria and international markets.
-            </p>
+            <div className="flex flex-col items-start md:items-end gap-3 max-w-md">
+              <p className="font-sans text-xs sm:text-sm text-white/60 leading-relaxed font-light">
+                Interactive 3D visualization and architectural modeling for residential estates, modern plazas, and landmark destinations across Nigeria and international markets.
+              </p>
+              <Link
+                href="/renders"
+                className="font-mono text-[11px] uppercase tracking-wider text-[var(--gold)] hover:text-white transition-colors"
+              >
+                Explore Full Portfolio Archive →
+              </Link>
+            </div>
           </div>
 
           {/* Clean, Streamlined Category Filter Controls (Straight Corners, Line-Free) */}

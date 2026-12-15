@@ -26,16 +26,17 @@ export function PackagePriceBadge({ pkgId, fallback, showBadge = true }: Package
   } else if (pkgId === "res-master" || pkgId === "masterplan") {
     const tier = formatResidentialTier("masterplan");
     displayPrice = tier.standard;
+  } else if (pkgId === "res-luxury" || pkgId === "luxury") {
+    const tier = formatResidentialTier("luxury");
+    displayPrice = tier.standard;
   }
-
-  const cleanPrice = displayPrice.replace(/\s*·\s*Open to Discussion/gi, "").trim();
 
   return (
     <div className="inline-flex items-baseline flex-wrap gap-2">
-      <span className="font-bold text-[var(--gold)]">{cleanPrice}</span>
-      {showBadge && (
+      <span className="font-bold text-[var(--gold)]">{displayPrice}</span>
+      {showBadge && displayPrice !== "Custom Quotation" && (
         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--gold)]/10 border border-[var(--gold)]/25 text-[var(--gold)] font-mono text-[9px] tracking-wider uppercase font-semibold">
-          Discussable
+          Starting Price
         </span>
       )}
     </div>

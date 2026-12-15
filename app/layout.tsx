@@ -9,7 +9,6 @@ import "./globals.css";
 import { CustomCursor } from "@/components/CustomCursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { CurrencyProvider } from "@/components/CurrencyContext";
-import { HomecareSmartPopup } from "@/components/HomecareSmartPopup";
 import { CartProvider } from "@/components/cart/CartContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { PageSkeleton } from "@/components/PageSkeleton";
@@ -50,48 +49,36 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(DOMAIN),
   title: {
-    default: "Elevation Studio — Architectural Design, 3D Visualization & Digital Engineering",
-    template: "%s | Elevation Studio Nigeria",
+    default: "Elevation Studio — Architectural Design, Spatial Planning & Development Consultancy",
+    template: "%s | Elevation Studio",
   },
   description:
-    "Nigeria's premier architectural and spatial studio. Contractor-ready working drawings, licensed structural/MEP engineering, 4K 3D visualization, and diaspora remote project oversight along the Ogun–Lagos corridor.",
+    "Elevation Studio is an architectural, spatial design and development consultancy under Zhu Cheng Group. Delivering residential architecture, commercial and residential development planning, engineering coordination, 3D visualization, digital platforms, and corporate training.",
   keywords: [
-    "Architectural design Nigeria",
-    "Architectural firm Lagos",
-    "House plan drawing in Nigeria",
-    "3D architectural rendering Lagos",
-    "Architectural rendering company Lagos",
-    "Interior design studio Abuja",
-    "3D architectural visualization Nigeria",
     "Elevation Studio",
     "Elevation Studio Nigeria",
-    "www.elevationstudiong.com.ng",
-    "elevationstudiong.com.ng",
-    "Luxury residential architects Nigeria",
-    "Lekki Phase 1 architectural design",
-    "Ikoyi luxury villa design",
-    "Ogun Lagos corridor real estate masterplan",
-    "Bungalow architectural drawings Nigeria",
-    "Duplex architectural plans Nigeria",
-    "Commercial plaza design Lagos",
-    "Diaspora building property in Nigeria",
-    "Diaspora architectural services Nigeria",
-    "Real Estate Masterplan 3D Visualisation Nigeria",
-    "3D Interior Renders Lekki Victoria Island Ikoyi",
-    "Walkthrough Animation Studio Nigeria",
-    "Spatial Architecture Firm Lagos",
-    "Zeki Ubor Architecture Studio",
+    "Zhu Cheng Group",
+    "Architectural design and development Nigeria",
+    "Spatial planning and design Lagos",
+    "Engineering coordination Nigeria",
+    "3D architectural visualization Lagos",
+    "Residential architecture Nigeria",
+    "Residential masterplan Nigeria",
+    "Commercial development planning Lagos",
+    "Diaspora architectural consultancy Nigeria",
+    "Branding and digital platforms Nigeria",
+    "Workforce and corporate training",
   ],
-  authors: [{ name: "Zeki Ubor — Elevation Studio" }],
-  creator: "Elevation Studio / Mindvest Global Resources LLC",
-  publisher: "Mindvest Global Resources LLC",
+  authors: [{ name: "Elevation Studio" }],
+  creator: "Elevation Studio · Zhu Cheng Group",
+  publisher: "Zhu Cheng Group",
   alternates: {
     canonical: DOMAIN,
   },
   openGraph: {
-    title: "Elevation Studio — Architectural Design, 3D Visualization & Digital Platforms",
+    title: "Elevation Studio — Architectural, Spatial Design & Development Consultancy",
     description:
-      "Contractor-ready working drawings, licensed engineering, 4K 3D visualization, and remote diaspora project oversight. Serving clients across Nigeria and globally.",
+      "Architectural design and development, spatial planning, engineering coordination, 3D visualization, digital platforms, and corporate training. Operating under Zhu Cheng Group.",
     url: DOMAIN,
     siteName: "Elevation Studio",
     locale: "en_US",
@@ -101,22 +88,19 @@ export const metadata: Metadata = {
         url: `${DOMAIN}/renders/modern_5bed_alternative_materials.jpg`,
         width: 1200,
         height: 675,
-        alt: "Elevation Studio — 3D Spatial Architecture & Engineering",
+        alt: "Elevation Studio — Architectural Design & 3D Visualization",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elevation Studio — Architectural Design, 3D Visualization & Digital Platforms",
+    title: "Elevation Studio — Architectural, Spatial Design & Development Consultancy",
     description:
-      "Contractor-ready working drawings, licensed structural/MEP engineering, and photorealistic 3D visualization. Based in Ogun–Lagos corridor serving clients worldwide.",
-    creator: "@mindvestglobal",
+      "Architectural design and development, spatial planning, engineering coordination, and 3D visualization under Zhu Cheng Group.",
     images: [`${DOMAIN}/renders/modern_5bed_alternative_materials.jpg`],
   },
   icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },
@@ -149,16 +133,15 @@ const jsonLd = {
         DOMAIN,
         "https://elevationstudiong.com.ng",
         "https://instagram.com/elevationstudio.ng",
-        "https://mindvestglobalresources.com.ng",
       ],
       telephone: "+2349119059859",
-      email: ["support@mindvestglobalresources.com.ng", "lightwavesupport@gmail.com"],
-      priceRange: "₦500,000 - ₦50,000,000+",
+      email: ["elevationstudios01@gmail.com"],
+      priceRange: "₦750,000 - ₦18,000,000+",
       currenciesAccepted: "NGN, USD, GBP",
-      paymentAccepted: "Bank Transfer, Wire, Card",
+      paymentAccepted: "Bank Transfer, Wire",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Ogun — Lagos Residential Corridor",
+        streetAddress: "Ogun — Lagos Corridor",
         addressLocality: "Lagos / Ogun State",
         addressRegion: "Lagos",
         addressCountry: "NG",
@@ -169,34 +152,14 @@ const jsonLd = {
         longitude: 3.4158,
       },
       areaServed: [
-        {
-          "@type": "Country",
-          name: "Nigeria",
-        },
-        {
-          "@type": "Country",
-          name: "United Kingdom",
-        },
-        {
-          "@type": "Country",
-          name: "United States",
-        },
-        {
-          "@type": "Country",
-          name: "Canada",
-        },
+        { "@type": "Country", name: "Nigeria" },
+        { "@type": "Country", name: "United Kingdom" },
+        { "@type": "Country", name: "United States" },
+        { "@type": "Country", name: "Canada" },
       ],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "42",
-        bestRating: "5",
-        worstRating: "1",
-      },
       parentOrganization: {
         "@type": "Organization",
-        name: "Mindvest Global Resources LLC",
-        url: "https://mindvestglobalresources.com.ng",
+        name: "Zhu Cheng Group",
       },
       openingHoursSpecification: [
         {
@@ -207,57 +170,22 @@ const jsonLd = {
         },
       ],
       knowsAbout: [
-        "Architectural Working Drawings & Submission Sets",
-        "3D Architectural Rendering Lagos",
-        "Structural Engineering Calculations",
-        "Mechanical Electrical Plumbing (MEP) Engineering",
-        "4K Cinema Walkthrough Animations",
-        "Diaspora Remote Construction Assurance",
-        "Commercial Plaza & Masterplan Design",
+        "Architectural Design and Development",
+        "Spatial Planning and Design",
+        "Engineering Coordination",
+        "3D Architectural Visualization",
+        "Commercial and Residential Development Planning",
+        "Branding and Digital Platforms",
+        "Workforce and Corporate Training",
       ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Elevation Studio Core Divisions",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Division 01 — Complete Architectural Design Package",
-              description: "Contractor-ready working drawings, structural/MEP sets, 4K renders, and municipal submission sets.",
-            },
-            price: "675000",
-            priceCurrency: "NGN",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Division 02 — Standalone 3D Visualization & 4K Animation",
-              description: "Photorealistic 3D exterior/interior renders and cinematic marketing walkthroughs.",
-            },
-            price: "225000",
-            priceCurrency: "NGN",
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Division 03 — Branding & High-Performance Digital Platforms",
-              description: "Brand identity systems, investor pitch collateral, and custom Next.js web portals.",
-            },
-            price: "270000",
-            priceCurrency: "NGN",
-          },
-        ],
-      },
     },
     {
       "@type": "WebSite",
       "@id": `${DOMAIN}/#website`,
       url: DOMAIN,
       name: "Elevation Studio",
-      description: "Nigeria's Integrated Architecture, 3D Visualization & Digital Studio",
+      description:
+        "Architectural, spatial design and development consultancy under Zhu Cheng Group.",
       publisher: {
         "@id": `${DOMAIN}/#organization`,
       },
@@ -283,7 +211,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen w-full flex flex-col antialiased overflow-x-hidden bg-[#060608] text-[#f4f0e8] selection:bg-[var(--gold)] selection:text-black" suppressHydrationWarning>
+      <body
+        className="min-h-screen w-full flex flex-col antialiased overflow-x-hidden bg-[#060608] text-[#f4f0e8] selection:bg-[var(--gold)] selection:text-black"
+        suppressHydrationWarning
+      >
         <PageSkeleton />
         <CurrencyProvider>
           <CartProvider>
@@ -291,7 +222,6 @@ export default function RootLayout({
             <CustomCursor />
             {children}
             <CartDrawer />
-            <HomecareSmartPopup />
             <Analytics />
           </CartProvider>
         </CurrencyProvider>

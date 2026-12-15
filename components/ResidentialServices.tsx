@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { Magnetic } from "./Magnetic";
 import { TiltCard } from "./TiltCard";
-import { useCurrency } from "./CurrencyContext";
+import { useCurrency, PRICING_DISCLAIMER } from "./CurrencyContext";
 import { CurrencyToggle } from "./CurrencyToggle";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
@@ -253,27 +253,35 @@ function ResCtaBand() {
             <div className="res-cta-card">
               <Magnetic strength={0.25} className="w-full">
                 <Link
-                  href="/contact?package=res-arch"
+                  href="/contact?type=residential&package=res-arch"
                   className="btn-primary res-cta-btn"
                 >
-                  Complete Architecture (From ₦1.5M) →
+                  Residential Architecture (Starting from ₦1,500,000) →
                 </Link>
               </Magnetic>
               <Magnetic strength={0.25} className="w-full">
                 <Link
-                  href="/contact?package=res-concept"
+                  href="/contact?type=residential&package=res-concept"
                   className="btn-ghost res-cta-btn text-[11px]"
                   style={{ borderColor: "rgba(212,168,67,0.35)", color: "var(--gold)" }}
                 >
-                  Concept Design (From ₦600K) →
+                  Concept &amp; Space Planning (Starting from ₦750,000) →
                 </Link>
               </Magnetic>
               <Magnetic strength={0.25} className="w-full">
                 <Link
-                  href="/contact?package=res-master"
+                  href="/contact?type=residential&package=res-master"
                   className="btn-ghost res-cta-btn"
                 >
-                  Residential Masterplan (From ₦4.5M) →
+                  Residential Masterplan (Starting from ₦4,500,000) →
+                </Link>
+              </Magnetic>
+              <Magnetic strength={0.25} className="w-full">
+                <Link
+                  href="/contact?type=residential&package=res-luxury"
+                  className="btn-ghost res-cta-btn"
+                >
+                  Luxury Residential Projects (Custom Quotation) →
                 </Link>
               </Magnetic>
               <a
@@ -303,10 +311,11 @@ function ResCtaBand() {
 }
 
 export function ResidentialServices() {
-  const { formatResidentialPrice, formatResidentialTier } = useCurrency();
+  const { formatResidentialTier } = useCurrency();
   const conceptTier = formatResidentialTier("concept");
   const architectureTier = formatResidentialTier("architecture");
   const masterplanTier = formatResidentialTier("masterplan");
+  const luxuryTier = formatResidentialTier("luxury");
 
   const [s0MatIndex, setS0MatIndex] = useState(0);
   const [s1MatIndex, setS1MatIndex] = useState(0);
@@ -365,16 +374,13 @@ export function ResidentialServices() {
                 <div className="res-block-num" aria-hidden>01</div>
                 <div className="res-gold-bar" />
                 <div className="text-[10px] font-mono tracking-widest text-[var(--gold)] uppercase mb-1">
-                  B2C · Residential Design · Package A
+                  B2C · Residential Solutions · Service 01
                 </div>
-                <h3 className="res-service-title">Residential Concept Design</h3>
+                <h3 className="res-service-title">Concept &amp; Space Planning</h3>
                 <div className="res-price flex items-center flex-wrap gap-2.5">
                   <span className="text-[var(--gold)] font-bold">{conceptTier.standard}</span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--gold)]/10 border border-[var(--gold)]/25 text-[var(--gold)] font-mono text-[9.5px] tracking-wider uppercase font-semibold">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                    Discussable
+                    Starting Price
                   </span>
                 </div>
                 <p className="res-service-desc">
@@ -390,11 +396,11 @@ export function ResidentialServices() {
               <div style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
                 <Magnetic strength={0.2}>
                   <Link
-                    href="/contact?package=res-concept"
+                    href="/contact?type=residential&package=res-concept"
                     className="btn-primary"
                     style={{ display: "inline-block" }}
                   >
-                    Request Concept Design
+                    Request a Residential Design Consultation
                   </Link>
                 </Magnetic>
                 <Link
@@ -490,16 +496,13 @@ export function ResidentialServices() {
                 <div className="res-block-num" aria-hidden>02</div>
                 <div className="res-gold-bar" />
                 <div className="text-[10px] font-mono tracking-widest text-[var(--gold)] uppercase mb-1">
-                  B2C · Residential Design · Package B
+                  B2C · Residential Solutions · Service 02
                 </div>
-                <h3 className="res-service-title">Complete Residential Architecture</h3>
+                <h3 className="res-service-title">Residential Architecture</h3>
                 <div className="res-price flex items-center flex-wrap gap-2.5">
                   <span className="text-[var(--gold)] font-bold">{architectureTier.standard}</span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--gold)]/10 border border-[var(--gold)]/25 text-[var(--gold)] font-mono text-[9.5px] tracking-wider uppercase font-semibold">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                    Discussable
+                    Starting Price
                   </span>
                 </div>
                 <p className="res-service-desc">
@@ -515,11 +518,11 @@ export function ResidentialServices() {
               <div style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
                 <Magnetic strength={0.2}>
                   <Link
-                    href="/contact?package=res-arch"
+                    href="/contact?type=residential&package=res-arch"
                     className="btn-primary"
                     style={{ display: "inline-block" }}
                   >
-                    Get a Project Quotation
+                    Request a Residential Design Consultation
                   </Link>
                 </Magnetic>
                 <Link
@@ -544,16 +547,13 @@ export function ResidentialServices() {
                 <div className="res-block-num" aria-hidden>03</div>
                 <div className="res-gold-bar" />
                 <div className="text-[10px] font-mono tracking-widest text-[var(--gold)] uppercase mb-1">
-                  B2C · Residential Design · Package C
+                  B2C · Residential Solutions · Service 03
                 </div>
                 <h3 className="res-service-title">Residential Masterplan</h3>
                 <div className="res-price flex items-center flex-wrap gap-2.5">
                   <span className="text-[var(--gold)] font-bold">{masterplanTier.standard}</span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--gold)]/10 border border-[var(--gold)]/25 text-[var(--gold)] font-mono text-[9.5px] tracking-wider uppercase font-semibold">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                    Discussable
+                    Starting Price
                   </span>
                 </div>
                 <p className="res-service-desc">
@@ -569,11 +569,11 @@ export function ResidentialServices() {
               <div style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
                 <Magnetic strength={0.2}>
                   <Link
-                    href="/contact?package=res-master"
+                    href="/contact?type=residential&package=res-master"
                     className="btn-primary"
                     style={{ display: "inline-block" }}
                   >
-                    Discuss Your Masterplan
+                    Request a Residential Design Consultation
                   </Link>
                 </Magnetic>
                 <Link
@@ -645,23 +645,23 @@ export function ResidentialServices() {
                   <tr>
                     <th className="res-th-feature">Scope Dimension</th>
                     <th className="res-th-pkg">
-                      <div className="res-th-tag">Package A · Concept Stage</div>
-                      <div className="res-th-name">Concept Design</div>
+                      <div className="res-th-tag">Service 01 · Concept Stage</div>
+                      <div className="res-th-name">Concept &amp; Space Planning</div>
                       <div className="res-th-price text-[var(--gold)] font-bold">{conceptTier.standard}</div>
-                      <div className="text-[9px] font-mono text-[var(--gold)] uppercase tracking-wider mt-1 opacity-90">Discussable</div>
+                      <div className="text-[9px] font-mono text-[var(--gold)] uppercase tracking-wider mt-1 opacity-90">Starting Price</div>
                     </th>
                     <th className="res-th-pkg res-th-featured">
                       <div className="res-th-badge">★ Principal Design</div>
-                      <div className="res-th-tag">Package B · Full Private Home</div>
-                      <div className="res-th-name">Complete Architecture</div>
+                      <div className="res-th-tag">Service 02 · Private Homes</div>
+                      <div className="res-th-name">Residential Architecture</div>
                       <div className="res-th-price text-[var(--gold)] font-bold">{architectureTier.standard}</div>
-                      <div className="text-[9px] font-mono text-[var(--gold)] uppercase tracking-wider mt-1 opacity-90">Discussable</div>
+                      <div className="text-[9px] font-mono text-[var(--gold)] uppercase tracking-wider mt-1 opacity-90">Starting Price</div>
                     </th>
                     <th className="res-th-pkg">
-                      <div className="res-th-tag">Package C · Compounds &amp; Estates</div>
+                      <div className="res-th-tag">Service 03 · Compounds &amp; Estates</div>
                       <div className="res-th-name">Residential Masterplan</div>
                       <div className="res-th-price text-[var(--gold)] font-bold">{masterplanTier.standard}</div>
-                      <div className="text-[9px] font-mono text-[var(--gold)] uppercase tracking-wider mt-1 opacity-90">Discussable</div>
+                      <div className="text-[9px] font-mono text-[var(--gold)] uppercase tracking-wider mt-1 opacity-90">Starting Price</div>
                     </th>
                   </tr>
                 </thead>
@@ -677,18 +677,18 @@ export function ResidentialServices() {
                   <tr>
                     <td className="res-td-feature">Next Step</td>
                     <td className="res-td-val">
-                      <Link href="/contact?package=res-concept" className="res-table-cta">
-                        Request Concept →
+                      <Link href="/contact?type=residential&package=res-concept" className="res-table-cta">
+                        Request Consultation →
                       </Link>
                     </td>
                     <td className="res-td-val res-td-featured">
-                      <Link href="/contact?package=res-arch" className="res-table-cta primary">
-                        Get Quotation →
+                      <Link href="/contact?type=residential&package=res-arch" className="res-table-cta primary">
+                        Request Consultation →
                       </Link>
                     </td>
                     <td className="res-td-val">
-                      <Link href="/contact?package=res-master" className="res-table-cta">
-                        Discuss Masterplan →
+                      <Link href="/contact?type=residential&package=res-master" className="res-table-cta">
+                        Request Consultation →
                       </Link>
                     </td>
                   </tr>
@@ -728,7 +728,7 @@ export function ResidentialServices() {
                   <div className="res-value-num">02</div>
                   <h4 className="res-value-title">Structured Design Progression</h4>
                   <p className="res-value-desc">
-                    If you are not yet ready for full technical drawings, you can start with <strong>Residential Concept Design (From ₦600K · Open to Discussion)</strong>. All scopes are calibrated to fit your project budget.
+                    If you are not yet ready for full technical drawings, you can start with <strong>Concept &amp; Space Planning ({conceptTier.standard})</strong>, or commission bespoke <strong>Luxury Residential Projects ({luxuryTier.standard})</strong> tailored to your brief.
                   </p>
                 </div>
               </TiltCard>
@@ -827,7 +827,7 @@ export function ResidentialServices() {
         <div className="res-pricing-inner">
           <span className="res-pricing-dash" />
           <p className="res-pricing-text">
-            All prices are discussable. Final project fees are determined through consultation and agreement on project scope.
+            {PRICING_DISCLAIMER}
           </p>
         </div>
       </div>

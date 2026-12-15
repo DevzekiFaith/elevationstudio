@@ -3,33 +3,33 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart, type CartItem } from "./CartContext";
-import { useCurrency } from "@/components/CurrencyContext";
+import { useCurrency, PRICING_DISCLAIMER } from "@/components/CurrencyContext";
 import { CartTrolleyIcon } from "./CartTrolleyIcon";
 
 const QUICK_ADDONS: CartItem[] = [
   {
     id: "web-dev",
-    title: "Estate Platform & Website Development",
+    title: "Custom Digital Platform & Portal",
     category: "Digital",
-    priceNgn: 300000,
-    priceUsd: 225,
-    deliverables: ["Custom domain setup", "Mobile responsive portal", "Investor deck integration"],
+    priceNgn: 0,
+    priceUsd: 0,
+    deliverables: ["Custom domain & responsive architecture", "SEO & lead routing", "Investor/client portal"],
   },
   {
     id: "3d-walkthrough",
-    title: "4K Photorealistic Cinema Walkthrough",
+    title: "3D Visualization & 4K Walkthrough",
     category: "3D Visualization",
-    priceNgn: 250000,
-    priceUsd: 190,
-    deliverables: ["Full HD & 4K cinematic animation", "Social media video cuts", "Drone perspective"],
+    priceNgn: 0,
+    priceUsd: 0,
+    deliverables: ["Photorealistic 4K stills", "Cinematic walkthrough animation", "Daylight & evening studies"],
   },
   {
     id: "branding",
-    title: "Complete Brand Identity System",
+    title: "Brand Identity & Positioning System",
     category: "Branding",
-    priceNgn: 200000,
-    priceUsd: 150,
-    deliverables: ["Logo suite & typography", "Executive color system", "Signage & print templates"],
+    priceNgn: 750000,
+    priceUsd: 500,
+    deliverables: ["Logo suite & typography", "Brand guidelines manual", "Stationery & signage templates"],
   },
 ];
 
@@ -83,31 +83,26 @@ export function CartDrawer() {
   }, [isOpen, closeCart]);
 
   const formatPrice = (ngn: number, usd: number) => {
-    if (ngn === 0) return "Custom Quote";
+    if (ngn === 0) return "Custom Quotation";
     if (currency === "USD") return `$${usd.toLocaleString()}`;
-    if (currency === "GBP") return `£${Math.round(usd * 0.75).toLocaleString()}`;
-    if (ngn < 1000000) {
-      return `₦${Math.round(ngn / 1000)}K (${ngn.toLocaleString()} NGN)`;
-    }
-    const inM = ngn / 1000000;
-    const mStr = inM % 1 === 0 ? inM.toString() : inM.toFixed(2).replace(/0$/, "");
-    return `₦${mStr}M (${ngn.toLocaleString()} NGN)`;
+    if (currency === "GBP") return `£${Math.round(usd * 0.78).toLocaleString()}`;
+    return `₦${ngn.toLocaleString("en-NG")}`;
   };
 
   const handleWhatsAppCheckout = () => {
     const itemLines = items
       .map((it, idx) => {
         if (it.priceNgn === 0) {
-          return `${idx + 1}. ${it.title} [${it.category}] — Discuss Your Project`;
+          return `${idx + 1}. ${it.title} [${it.category}] — Custom Quotation`;
         }
-        return `${idx + 1}. ${it.title} [${it.category}] — ${formatPrice(
+        return `${idx + 1}. ${it.title} [${it.category}] — Starting from ${formatPrice(
           it.priceNgn,
           it.priceUsd
-        )} · Discussable`;
+        )}`;
       })
       .join("\n");
 
-    const message = `*ELEVATION STUDIO — OFFICIAL PROJECT SCOPE & ORDER TRANSMISSION*
+    const message = `*ELEVATION STUDIO — PROJECT SCOPE & ENQUIRY*
 Ref ID: ${referenceId}
 ---------------------------------------------
 *Client Information & Project Profile:*
@@ -122,12 +117,12 @@ ${projectNotes.trim() ? `• Project Notes: ${projectNotes.trim()}\n` : ""}
 *Selected Scope Deliverables (${itemCount} Item${itemCount === 1 ? "" : "s"}):*
 ${itemLines}
 
-*Estimated Discussable Total:* ${formatPrice(totalNgn, totalUsd)}
+*Estimated Starting Total:* ${formatPrice(totalNgn, totalUsd)}
 ---------------------------------------------
-*Commercial Pricing Note:*
-All prices are discussable. Final project fees are determined through consultation and agreement on project scope.
+*Pricing Note:*
+${PRICING_DISCLAIMER}
 
-Please review my detailed scope, confirm availability, and prepare the formal itemized quotation.`;
+Please review my project scope and share a tailored proposal.`;
 
     const url = `https://wa.me/2349119059859?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
@@ -248,10 +243,7 @@ Please review my detailed scope, confirm availability, and prepare the formal it
                             {item.priceNgn > 0 ? (
                               <>
                                 <span className="font-mono text-sm sm:text-base font-bold text-[var(--gold)] block">
-                                  {formatPrice(item.priceNgn, item.priceUsd)}
-                                </span>
-                                <span className="text-[9px] uppercase font-mono text-[var(--gold)] font-semibold block">
-                                  Discussable
+                                  Starting from {formatPrice(item.priceNgn, item.priceUsd)}
                                 </span>
                               </>
                             ) : (
@@ -490,10 +482,10 @@ Please review my detailed scope, confirm availability, and prepare the formal it
                   <div className="flex items-baseline justify-between pt-1">
                     <div>
                       <span className="font-mono text-[10px] uppercase tracking-widest text-white/50 block mb-0.5">
-                        Estimated Discussable Total
+                        Estimated Starting Total
                       </span>
                       <span className="font-mono text-[10.5px] text-[var(--gold)] font-semibold uppercase tracking-wider block">
-                        ✦ All Prices Discussable
+                        ✦ Starting Price Baseline
                       </span>
                     </div>
 
@@ -502,13 +494,13 @@ Please review my detailed scope, confirm availability, and prepare the formal it
                         {formatPrice(totalNgn, totalUsd)}
                       </span>
                       <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider block mt-0.5">
-                        Subject to Scope Consultation
+                        Tailored Proposal on Consultation
                       </span>
                     </div>
                   </div>
 
                   <p className="font-sans text-[11px] text-white/50 italic pt-1 leading-relaxed">
-                    &ldquo;All prices are discussable. Final project fees are determined through consultation and agreement on project scope.&rdquo;
+                    &ldquo;{PRICING_DISCLAIMER}&rdquo;
                   </p>
                 </div>
 

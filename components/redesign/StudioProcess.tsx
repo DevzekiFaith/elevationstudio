@@ -44,7 +44,7 @@ export function StudioProcess() {
         <div className="max-w-3xl mb-16">
           <Reveal direction="down" delay={0.1}>
             <span className="font-mono text-xs uppercase tracking-[3px] text-[var(--gold)] font-bold block mb-3">
-              06 · Methodical Execution
+              Methodical Execution · 5-Stage Framework
             </span>
           </Reveal>
           <Reveal direction="up" delay={0.2}>
@@ -61,7 +61,7 @@ export function StudioProcess() {
         </div>
 
         {/* 5-Step Process Timeline */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
           {PROCESS_STEPS.map((step, idx) => (
             <div
               key={step.num}

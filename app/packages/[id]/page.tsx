@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPackageBySlug, PACKAGES_DATA } from "@/lib/packagesData";
+import { getPackageBySlug, PACKAGES_DATA, PRICING_DISCLAIMER } from "@/lib/packagesData";
 import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { PackagePriceBadge } from "@/components/PackagePriceBadge";
 import { CurrencyToggle } from "@/components/CurrencyToggle";
 
@@ -103,11 +104,11 @@ export default async function PackageDetailPage({ params }: PageProps) {
             <div className="flex items-center gap-3">
               <CurrencyToggle />
               <Link
-                href="/#packages"
+                href={pkg.segment === "B2C" ? "/residential" : "/corporate"}
                 className="group flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-wider text-zinc-400 hover:text-white uppercase transition-colors px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10"
-                title="Return to all commissions"
+                title="Return to solutions overview"
               >
-                <span>← ALL PACKAGES</span>
+                <span>← {pkg.segment === "B2C" ? "RESIDENTIAL SOLUTIONS" : "CORPORATE SOLUTIONS"}</span>
               </Link>
             </div>
           </div>
@@ -203,10 +204,10 @@ export default async function PackageDetailPage({ params }: PageProps) {
                   </div>
                   <div>
                     <div className="font-mono text-[11px] font-semibold text-white tracking-wide uppercase flex items-center gap-1.5">
-                      <span>Tailored to Fit Your Project Budget</span>
+                      <span>Scope &amp; Fee Structure</span>
                     </div>
                     <p className="font-sans text-xs text-zinc-400 mt-1 leading-relaxed">
-                      All commissions are modular. If your plot, scope, or milestone schedule differs from this baseline, our team is open to discussion and calibrating deliverables to match your budget.
+                      {PRICING_DISCLAIMER}
                     </p>
                   </div>
                 </div>
@@ -227,21 +228,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="w-full py-3.5 px-6 bg-[#161824] hover:bg-[#1d2030] text-zinc-200 hover:text-[var(--gold)] border border-white/10 hover:border-[var(--gold)]/30 font-mono text-xs font-semibold uppercase tracking-wider rounded-xl transition-all text-center flex items-center justify-center gap-2 active:scale-95 group"
                   >
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-[var(--gold)] group-hover:scale-110 transition-transform"
-                      aria-hidden="true"
-                    >
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                    <span>Discuss Budget Flexibility</span>
+                    <span>Discuss Scope on WhatsApp</span>
                     <span className="text-[var(--gold)] font-bold">↗</span>
                   </a>
                 </div>
@@ -318,20 +305,25 @@ export default async function PackageDetailPage({ params }: PageProps) {
               {/* Bottom Navigation Return */}
               <div className="pt-6 flex items-center justify-between text-xs font-mono text-zinc-500">
                 <Link
-                  href="/#packages"
+                  href={pkg.segment === "B2C" ? "/residential" : "/corporate"}
                   className="hover:text-[var(--gold)] transition-colors flex items-center gap-2"
                 >
                   <span>←</span>
-                  <span>EXPLORE ALL B2B COMMISSIONS</span>
+                  <span>
+                    {pkg.segment === "B2C"
+                      ? "EXPLORE RESIDENTIAL SOLUTIONS"
+                      : "EXPLORE CORPORATE SOLUTIONS"}
+                  </span>
                 </Link>
 
-                <span>ELEVATION STUDIO · 2026</span>
+                <span>ELEVATION STUDIO · ZHU CHENG GROUP</span>
               </div>
             </div>
 
           </div>
         </div>
       </main>
+      <Footer />
     </>
   );
 }

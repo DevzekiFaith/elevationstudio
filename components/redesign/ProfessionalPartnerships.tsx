@@ -13,12 +13,6 @@ import {
 } from "@/components/icons/ArchitecturalIcons";
 
 export function ProfessionalPartnerships() {
-  const whatsappUrl =
-    "https://wa.me/2349119059859?text=" +
-    encodeURIComponent(
-      "Hello Elevation Studio! I represent a firm/developer interested in discussing professional B2B partnership and outsourced 3D visualization."
-    );
-
   const capabilities = [
     {
       icon: <CubeSpatialIcon className="w-6 h-6 text-[var(--gold)]" />,
@@ -93,12 +87,10 @@ export function ProfessionalPartnerships() {
               <Reveal direction="up" delay={0.5} className="pt-4 flex flex-col sm:flex-row sm:items-center gap-4">
                 <Magnetic strength={0.2}>
                   <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-8 py-4 rounded-none bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-black font-syne font-black text-xs uppercase tracking-wider transition-all shadow-[0_6px_30px_rgba(16,185,129,0.35)] hover:scale-105 flex items-center justify-center gap-2 cursor-pointer"
+                    href="/contact?type=corporate"
+                    className="px-8 py-4 rounded-none bg-[var(--gold)] hover:bg-[#e0b753] text-black font-syne font-black text-xs uppercase tracking-wider transition-all shadow-[0_6px_30px_rgba(212,168,67,0.3)] hover:scale-105 flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Discuss B2B Collaboration</span>
+                    <span>Request a Corporate Project Proposal</span>
                     <span>→</span>
                   </a>
                 </Magnetic>

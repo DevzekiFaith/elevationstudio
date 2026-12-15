@@ -47,7 +47,7 @@ const SEGMENTS: SegmentData[] = [
       "Redesigning legacy branding systems, corporate guidelines, and stationery",
       "Secure custom websites, employee portals, and industrial workflow systems",
       "Aligning physical workspace environments (offices, visitor experience centers) to your brand",
-      "Human Architecture Framework partnerships (via Mindvest Global) to optimize corporate culture"
+      "Workforce and corporate training programmes to strengthen operational and leadership alignment"
     ],
     recommendedPkg: "Package 04 (The Master Plan)",
     ctaText: "Request Corporate Brief",

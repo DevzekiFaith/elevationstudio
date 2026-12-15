@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { generateBriefPDF } from "@/lib/pdfGenerator";
-import fs from "fs";
-import path from "path";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const {
+      enquiryType,
       name,
       email,
       phone,
@@ -16,7 +15,6 @@ export async function POST(req: NextRequest) {
       location,
       packageName,
       packageCode,
-      packageId,
       industry,
       projectDescription,
       coreProblem,
@@ -29,10 +27,6 @@ export async function POST(req: NextRequest) {
       inspirationUrl,
       additionalNotes,
     } = body;
-
-    const host = req.headers.get("host") || "elevationstudio.ng";
-    const protocol = host.includes("localhost") ? "http" : "https";
-    const baseUrl = `${protocol}://${host}`;
 
     // Validate essential fields
     if (!name || !email || !company) {
@@ -145,7 +139,7 @@ export async function POST(req: NextRequest) {
           </div>
           <!-- Subtitle Bar -->
           <div style="padding: 12px 24px; background-color: #f8fafc; text-align: center; border-bottom: 1px solid #e2e8f0;">
-            <p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; letter-spacing: 2.5px; color: #64748b; text-transform: uppercase; line-height: 1; font-weight: 600;">Project Commission Brief</p>
+            <p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; letter-spacing: 2.5px; color: #64748b; text-transform: uppercase; line-height: 1; font-weight: 600;">${enquiryType || "Project Enquiry"} · Zhu Cheng Group</p>
           </div>
           
           <div class="content">
@@ -248,7 +242,7 @@ export async function POST(req: NextRequest) {
           </div>
           
           <div class="footer">
-            Sent securely via Resend from <a href="https://elevationstudio.ng">elevationstudio.ng</a>
+            Elevation Studio · Operating under Zhu Cheng Group · <a href="https://www.elevationstudiong.com.ng">www.elevationstudiong.com.ng</a>
           </div>
         </div>
       </body>
@@ -329,14 +323,14 @@ export async function POST(req: NextRequest) {
           </div>
           
           <div class="footer">
-            Sent securely via Resend from <a href="https://elevationstudio.ng">elevationstudio.ng</a>
+            Elevation Studio · Operating under Zhu Cheng Group · <a href="https://www.elevationstudiong.com.ng">www.elevationstudiong.com.ng</a>
           </div>
         </div>
       </body>
       </html>
     `;
 
-    const fromEmail = process.env.NEXT_PUBLIC_FROM_EMAIL || "Elevation Studio <support@mindvestglobalresources.com.ng>";
+    const fromEmail = process.env.NEXT_PUBLIC_FROM_EMAIL || "Elevation Studio <elevationstudios01@gmail.com>";
 
     const safeCompanyName = (company || "Client").replace(/[^a-zA-Z0-9_-]/g, "_");
 
@@ -354,7 +348,7 @@ export async function POST(req: NextRequest) {
 
     try {
       const studioRecipients = [
-        "support@mindvestglobalresources.com.ng",
+        process.env.STUDIO_EMAIL || "elevationstudios01@gmail.com",
         process.env.ALT_STUDIO_EMAIL || "lightwavesupport@gmail.com"
       ];
 

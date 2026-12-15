@@ -12,7 +12,7 @@ export function StudioIntro() {
           <div>
             <Reveal direction="down" delay={0.1}>
               <span className="font-mono text-xs uppercase tracking-[3px] text-[var(--gold)] font-bold block mb-3">
-                02 · About The Studio
+                About Elevation Studio · Zhu Cheng Group
               </span>
             </Reveal>
             <Reveal direction="up" delay={0.2}>
@@ -24,7 +24,7 @@ export function StudioIntro() {
 
           <Reveal direction="left" delay={0.3} className="max-w-md">
             <p className="font-sans text-sm sm:text-base text-white/70 leading-relaxed font-light">
-              We eliminate the friction of fragmented project procurement. Elevation Studio unites spatial design, structural engineering, photorealistic 3D visualization, and digital systems under one coordinated roof.
+              Operating under <strong className="text-white font-semibold">Zhu Cheng Group</strong>, Elevation Studio unites architectural design and development, spatial planning, engineering coordination, 3D visualization, digital platforms, and corporate training under one coordinated consultancy.
             </p>
           </Reveal>
         </div>

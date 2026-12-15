@@ -7,11 +7,13 @@ export interface PackagePillar {
 export interface PackageDetail {
   id: string;
   slugs: string[];
+  segment: "B2B" | "B2C";
   num: string;
   name: string;
   subtitle: string;
   description: string;
   range: string;
+  startingNgn: number | null;
   paymentSplit: string;
   paymentDesc: string;
   baseInclude: string;
@@ -20,180 +22,214 @@ export interface PackageDetail {
   ctaHref: string;
 }
 
+export const PRICING_DISCLAIMER =
+  "Project fees are determined by project scope, scale, technical requirements, deliverables and engagement complexity. Contact our team for a tailored proposal.";
+
 export const PACKAGES_DATA: PackageDetail[] = [
   {
     id: "1",
     slugs: ["1", "foundation"],
-    num: "B2B Commission · Package 01",
-    name: "THE FOUNDATION",
-    subtitle: "Brand Identity Only",
-    description: "A foundational identity system crafted for clarity, authority, and architectural distinction.",
-    range: "From ₦500K · Discussable",
+    segment: "B2B",
+    num: "Corporate & Institutional · Package 01",
+    name: "FOUNDATION",
+    subtitle: "Brand Identity & Positioning System",
+    description:
+      "A foundational identity system crafted for clarity, institutional authority, and architectural distinction.",
+    range: "Starting from ₦750,000",
+    startingNgn: 750_000,
     paymentSplit: "50 / 50",
-    paymentDesc: "50% deposit to commence work. 50% on final delivery before handover.",
-    baseInclude: "Core Brand Identity",
+    paymentDesc:
+      "50% commencement deposit upon engagement sign-off. 50% balance on final delivery prior to master handover.",
+    baseInclude: "Core Brand Identity System",
     pillars: [
       {
         title: "MARK & LOGO SYSTEM",
-        sub: "Logo & master mark design",
-        details: ["Master trademark & icon vector suite", "Monochrome & reversed visual variations", "Favicon & app icon mark exports"]
+        sub: "Master brand mark & vector identity suite",
+        details: [
+          "Master trademark & geometric icon vector suite",
+          "Monochrome, reversed & architectural signage variations",
+          "Favicon & digital application mark exports",
+        ],
       },
       {
         title: "COLOUR & TYPOGRAPHY",
-        sub: "Colour system & typography",
-        details: ["Primary & secondary architectural colour palettes", "Web-safe typography hierarchy", "Print & digital color specifications"]
+        sub: "Refined colour system & typographic hierarchy",
+        details: [
+          "Primary & secondary architectural colour palettes",
+          "Digital and editorial typography hierarchy",
+          "Print, signage & digital colour specifications",
+        ],
       },
       {
         title: "GUIDELINES & STATIONERY",
-        sub: "Brand guidelines document & stationery suite",
-        details: ["Comprehensive brand identity PDF manual", "Business card & letterhead digital templates", "Email signature layout"]
-      }
+        sub: "Brand standards manual & corporate stationery",
+        details: [
+          "Comprehensive brand identity PDF manual",
+          "Business card & letterhead templates",
+          "Corporate email signature layout",
+        ],
+      },
     ],
-    cta: "START A PROJECT",
-    ctaHref: "/contact?package=1"
+    cta: "REQUEST A CORPORATE PROJECT PROPOSAL",
+    ctaHref: "/contact?type=corporate&package=1",
   },
   {
     id: "2",
     slugs: ["2", "structure"],
-    num: "B2B Commission · Package 02",
-    name: "THE STRUCTURE",
-    subtitle: "Brand + Digital + Presence",
-    description: "We give your business a complete professional look, build you a fast custom website, and make sure new clients can easily find you on Google and Google Maps.",
-    range: "From ₦1.5M · Discussable",
-    paymentSplit: "50% To Start / 50% On Handover",
-    paymentDesc: "50% deposit to start work. 50% final balance when the project is finished and approved.",
-    baseInclude: "Full Brand Identity System (Package 01)",
+    segment: "B2B",
+    num: "Corporate & Institutional · Package 02",
+    name: "STRUCTURE",
+    subtitle: "Brand Identity + Digital Platform + Presence",
+    description:
+      "Complete corporate identity, custom high-performance digital platform, and search/maps visibility engineered to convert institutional and commercial clients.",
+    range: "Starting from ₦2,000,000",
+    startingNgn: 2_000_000,
+    paymentSplit: "50 / 50",
+    paymentDesc:
+      "50% commencement deposit to initiate brand and digital engineering. 50% final balance upon platform sign-off and handover.",
+    baseInclude: "Everything in Foundation (Package 01)",
     pillars: [
       {
-        title: "GET FOUND ON GOOGLE & MAPS",
-        sub: "Make it easy for local clients to discover your business when searching online",
+        title: "CUSTOM DIGITAL PLATFORM",
+        sub: "High-speed custom web engineering (Next.js / TypeScript)",
         details: [
-          "Complete Google Business Profile and Google Maps setup & verification",
-          "Optimized to rank higher so nearby customers find you before competitors",
-          "Direct click-to-call, WhatsApp chat, and driving directions for easy customer contact",
-          "Smooth link connecting your Google profile directly to your website",
-          "Consistent business name, phone number, and address across the internet",
-          "Review of local competitors to ensure your business looks more credible and attractive"
-        ]
+          "Custom-engineered responsive corporate website and portfolio showcase",
+          "Structured search engine optimization (SEO) & technical metadata",
+          "Direct enquiry routing with automated client confirmation",
+          "Fast page loading performance across desktop, tablet and mobile",
+        ],
       },
       {
-        title: "CUSTOM HIGH-SPEED WEBSITE",
-        sub: "A fast, beautiful website designed to turn visitors into paying clients",
+        title: "SEARCH & MAPS VISIBILITY",
+        sub: "Verified digital footprint & local discovery",
         details: [
-          "100% custom-built website tailored to your brand (no slow, generic templates)",
-          "Fully responsive design that looks stunning on iPhones, Androids, tablets, and laptops",
-          "Built-in Google SEO so your pages appear clearly in search engine results",
-          "Photo gallery and portfolio showcase to display your best projects and services",
-          "Direct WhatsApp inquiry buttons and instant contact forms for new customer leads",
-          "Fast page loading speeds so visitors never leave out of frustration"
-        ]
+          "Google Business Profile and Google Maps setup & verification",
+          "Consistent corporate name, contact details and location indexing",
+          "Direct enquiry and consultation links connected to your platform",
+        ],
       },
       {
-        title: "SOCIAL MEDIA & CLIENT INQUIRIES",
-        sub: "Ready-to-use branded social posts and automated replies so you never miss a lead",
+        title: "CORPORATE COLLATERAL & LEAD SYSTEM",
+        sub: "Branded communication templates & enquiry capture",
         details: [
-          "Set of matching social media post and story templates for Instagram and LinkedIn",
-          "Eye-catching digital promo banners for special announcements and campaigns",
-          "Automated welcome email sent instantly whenever a client fills out your contact form",
-          "Customer contact capture system that safely stores names, emails, and phone numbers",
-          "Easy email notifications sent straight to your phone when someone asks for a quote",
-          "Step-by-step guidance on how to manage your inquiries easily"
-        ]
-      }
+          "Matching social media & corporate announcement templates",
+          "Structured client enquiry capture and email notification workflow",
+          "Digital presentation assets for commercial outreach",
+        ],
+      },
     ],
-    cta: "START A PROJECT",
-    ctaHref: "/contact?package=2"
+    cta: "REQUEST A CORPORATE PROJECT PROPOSAL",
+    ctaHref: "/contact?type=corporate&package=2",
   },
   {
     id: "3",
     slugs: ["3", "elevation"],
-    num: "B2B Commission · Package 03",
-    name: "THE ELEVATION",
-    subtitle: "Brand + Digital + Space",
-    description: "Connecting visual identity, digital presence, and custom 3D spatial architectural transformation.",
-    range: "Investment from ₦5M · Discussable",
+    segment: "B2B",
+    num: "Corporate & Institutional · Package 03",
+    name: "ELEVATION",
+    subtitle: "Brand + Digital + Spatial Design & 3D Visualization",
+    description:
+      "Connecting corporate identity, digital platform engineering, and custom architectural spatial planning with photorealistic 3D visualization.",
+    range: "Starting from ₦6,000,000",
+    startingNgn: 6_000_000,
     paymentSplit: "40 / 30 / 30",
-    paymentDesc: "40% on signing. 30% at design approval milestone. 30% on project completion and handover.",
-    baseInclude: "Everything in Structure",
+    paymentDesc:
+      "40% on engagement signing. 30% at design & 3D approval milestone. 30% on final completion and handover.",
+    baseInclude: "Everything in Structure (Package 02)",
     pillars: [
       {
-        title: "SPATIAL CONSULTATION",
-        sub: "Space design consultation & architectural direction",
+        title: "SPATIAL PLANNING & CONSULTATION",
+        sub: "Site potential analysis & architectural direction",
         details: [
-          "Site spatial potential analysis",
-          "Architectural spatial planning",
-          "Space-brand alignment assessment"
-        ]
+          "Site spatial potential & circulation analysis",
+          "Commercial or development spatial planning",
+          "Physical-to-brand alignment assessment",
+        ],
       },
       {
-        title: "3D SPATIAL DESIGN",
-        sub: "Interior & exterior design concept & documentation",
+        title: "3D SPATIAL DESIGN & VISUALIZATION",
+        sub: "Interior & exterior concepts and photorealistic renders",
         details: [
-          "Interior design concepts",
-          "Exterior facade design concepts",
-          "3D architectural visualization & render suite",
-          "Spatial transformation documentation"
-        ]
+          "Exterior facade & interior spatial design concepts",
+          "Photorealistic 3D architectural visualization & render suite",
+          "Spatial transformation & finish documentation",
+        ],
       },
       {
-        title: "BRAND-SPACE AUDIT",
-        sub: "Space-brand physical alignment audit & signage",
+        title: "BRAND-SPACE INTEGRATION",
+        sub: "Architectural signage & physical touchpoints",
         details: [
           "Physical-to-digital brand consistency",
-          "Architectural signage design & placement",
-          "Physical spatial experience touchpoints"
-        ]
-      }
+          "Architectural signage design & placement direction",
+          "Visitor & client spatial experience touchpoints",
+        ],
+      },
     ],
-    cta: "START A PROJECT",
-    ctaHref: "/contact?package=3"
+    cta: "REQUEST A CORPORATE PROJECT PROPOSAL",
+    ctaHref: "/contact?type=corporate&package=3",
   },
   {
     id: "4",
     slugs: ["4", "master-plan"],
-    num: "B2B Commission · Package 04",
-    name: "THE MASTER PLAN",
-    subtitle: "Brand + Digital + Space + Governance",
-    description: "End-to-end multi-disciplinary transformation combining architecture, digital engineering, and brand governance.",
-    range: "Investment from ₦15M · Discussable",
+    segment: "B2B",
+    num: "Corporate & Institutional · Package 04",
+    name: "MASTER PLAN",
+    subtitle: "Architecture + Digital + Brand Governance + Training",
+    description:
+      "Comprehensive multi-disciplinary engagement uniting architectural planning, 3D visualization, digital platforms, brand governance, and workforce training.",
+    range: "Starting from ₦18,000,000",
+    startingNgn: 18_000_000,
     paymentSplit: "30 / 30 / 40",
-    paymentDesc: "30% on signing. 30% at midpoint. 40% structured as monthly retainer across the 6–12 month partnership.",
-    baseInclude: "Everything in Elevation",
+    paymentDesc:
+      "30% on signing. 30% at midpoint milestone. 40% structured across phased delivery or retainer milestones.",
+    baseInclude: "Everything in Elevation (Package 03)",
     pillars: [
       {
-        title: "STRATEGIC GOVERNANCE",
-        sub: "Brand & spatial alignment programme",
-        details: ["Cross-channel brand standards & spatial continuity", "Design execution manuals & guidelines", "Executive architectural advisory"]
+        title: "DEVELOPMENT & SPATIAL GOVERNANCE",
+        sub: "Multi-site architectural & brand standards",
+        details: [
+          "Cross-channel brand standards & spatial continuity manuals",
+          "Commercial and institutional development planning coordination",
+          "Executive architectural & design advisory",
+        ],
       },
       {
-        title: "EXECUTIVE PARTNERSHIP",
-        sub: "6–12 month advisory & transformation partnership",
-        details: ["Dedicated lead architect oversight", "Quarterly spatial & digital audits", "Continuous brand governance"]
-      }
+        title: "WORKFORCE & CORPORATE TRAINING",
+        sub: "Team alignment & operational capability development",
+        details: [
+          "Structured corporate & workforce training programmes",
+          "Service delivery, brand & spatial experience alignment workshops",
+          "Quarterly operational, spatial and digital reviews",
+        ],
+      },
     ],
-    cta: "START A PROJECT",
-    ctaHref: "/contact?package=4"
+    cta: "REQUEST A CORPORATE PROJECT PROPOSAL",
+    ctaHref: "/contact?type=corporate&package=4",
   },
   {
     id: "res-concept",
     slugs: ["res-concept", "concept", "concept-planning", "space-planning"],
-    num: "B2C Residential · Package A",
-    name: "RESIDENTIAL CONCEPT DESIGN",
-    subtitle: "Floor Layout & Façade Concept",
-    description: "Give your home a clear architectural direction before committing to a complete design. Translates your space requirements and preferred style into a considered floor layout and architectural façade concept.",
-    range: "From ₦600K · Discussable",
+    segment: "B2C",
+    num: "Residential & Private · Service 01",
+    name: "CONCEPT & SPACE PLANNING",
+    subtitle: "Floor Layout, Zoning & Façade Concept",
+    description:
+      "Establish a clear architectural direction before committing to full documentation. Translates your plot parameters, space requirements, and preferred style into a considered floor layout and architectural façade concept.",
+    range: "Starting from ₦750,000",
+    startingNgn: 750_000,
     paymentSplit: "70 / 30",
-    paymentDesc: "70% commitment deposit to commence layout planning. 30% final balance upon concept approval prior to digital presentation handover.",
-    baseInclude: "Spatial Feasibility & Floor Layouts",
+    paymentDesc:
+      "70% commencement deposit to begin layout planning. 30% final balance upon concept approval prior to presentation handover.",
+    baseInclude: "Spatial Feasibility & Conceptual Floor Layouts",
     pillars: [
       {
         title: "BRIEF REVIEW & SPATIAL CONSULTATION",
-        sub: "Client spatial consultation & lifestyle requirements",
+        sub: "Plot parameters & lifestyle spatial requirements",
         details: [
           "Review of design brief, space requirements & lifestyle priorities",
-          "Plot orientation and solar/wind path review",
-          "Building footprint & spatial arrangement optimization"
-        ]
+          "Plot orientation and solar/ventilation path review",
+          "Building footprint & spatial arrangement optimization",
+        ],
       },
       {
         title: "2D FLOOR PLANS & SPACE ARRANGEMENT",
@@ -201,51 +237,55 @@ export const PACKAGES_DATA: PackageDetail[] = [
         details: [
           "Conceptual floor plan and space arrangement",
           "Room flow, privacy zoning & circulation mapping",
-          "Spatial dimensioning & furniture placement guide"
-        ]
+          "Spatial dimensioning & furniture placement guide",
+        ],
       },
       {
         title: "FAÇADE CONCEPT & PRESENTATION",
-        sub: "Architectural façade concept & digital presentation",
+        sub: "Architectural façade direction & digital presentation",
         details: [
           "Architectural façade concept and style direction",
           "Digital design presentation dossier",
-          "One consolidated revision round"
-        ]
-      }
+          "One consolidated revision round",
+        ],
+      },
     ],
-    cta: "REQUEST CONCEPT DESIGN",
-    ctaHref: "/contact?package=res-concept"
+    cta: "REQUEST A RESIDENTIAL DESIGN CONSULTATION",
+    ctaHref: "/contact?type=residential&package=res-concept",
   },
   {
     id: "res-arch",
     slugs: ["res-arch", "residential-architecture", "architecture", "private-home"],
-    num: "B2C Residential · Package B",
-    name: "COMPLETE RESIDENTIAL ARCHITECTURE",
-    subtitle: "Principal Private Residential Design",
-    description: "For bungalows, duplexes, and private homes. Complete concept development, façade styling, detailed elevations, and 3D photorealistic visualisations.",
-    range: "From ₦1.5M · Discussable",
+    segment: "B2C",
+    num: "Residential & Private · Service 02",
+    name: "RESIDENTIAL ARCHITECTURE",
+    subtitle: "Private Bungalows, Duplexes & Custom Residences",
+    description:
+      "Our principal residential design engagement for homeowners and diaspora clients building private bungalows, duplexes, and custom homes. Includes architectural development, elevations, and 3D photorealistic visualisations.",
+    range: "Starting from ₦1,500,000",
+    startingNgn: 1_500_000,
     paymentSplit: "70 / 30",
-    paymentDesc: "70% commitment deposit to commence architectural design and 3D modeling. 30% final balance upon final design approval prior to blueprint and render pack handover.",
+    paymentDesc:
+      "70% commencement deposit to initiate architectural design and 3D modeling. 30% final balance upon design approval prior to final handover.",
     baseInclude: "Everything in Concept & Space Planning",
     pillars: [
       {
         title: "ARCHITECTURAL FAÇADE & ELEVATIONS",
-        sub: "Custom exterior design & technical drawings",
+        sub: "Custom exterior design & coordinated drawings",
         details: [
           "Detailed 2D floor plans, elevations & key sections",
           "Custom exterior façade styling & massing articulation",
-          "Door/window schedules & structural opening intent"
-        ]
+          "Door/window schedules & engineering coordination intent",
+        ],
       },
       {
         title: "3D MODEL & PHOTOREALISTIC RENDERS",
-        sub: "High-resolution digital visualisations",
+        sub: "High-resolution architectural visualisations",
         details: [
           "Detailed 3D architectural digital model",
           "3–5 high-quality exterior visualisations",
-          "Daytime and evening illumination studies"
-        ]
+          "Daytime and evening illumination studies",
+        ],
       },
       {
         title: "FINISH DIRECTION & REVISIONS",
@@ -253,24 +293,28 @@ export const PACKAGES_DATA: PackageDetail[] = [
         details: [
           "Exterior materials, cladding & finish direction",
           "Up to 2 comprehensive revision rounds",
-          "Final high-resolution digital presentation pack"
-        ]
-      }
+          "Final high-resolution digital presentation pack",
+        ],
+      },
     ],
-    cta: "GET A PROJECT QUOTATION",
-    ctaHref: "/contact?package=res-arch"
+    cta: "REQUEST A RESIDENTIAL DESIGN CONSULTATION",
+    ctaHref: "/contact?type=residential&package=res-arch",
   },
   {
     id: "res-master",
     slugs: ["res-master", "residential-masterplan", "masterplan", "estate-compound"],
-    num: "B2C Residential · Package C",
+    segment: "B2C",
+    num: "Residential & Private · Service 03",
     name: "RESIDENTIAL MASTERPLAN",
-    subtitle: "Luxury Estates, Villas & Private Compounds",
-    description: "For luxury estates, multi-building family compounds, and residential developments requiring comprehensive site coordination, entrance design, and compound masterplanning.",
-    range: "From ₦4.5M · Discussable",
+    subtitle: "Multi-Building Compounds & Residential Estates",
+    description:
+      "For private residential developments, multi-building family compounds, and gated enclaves requiring comprehensive site coordination, entrance design, landscape concepts, and compound masterplanning.",
+    range: "Starting from ₦4,500,000",
+    startingNgn: 4_500_000,
     paymentSplit: "70 / 30",
-    paymentDesc: "70% commitment deposit to commence compound planning and multi-structure coordination. 30% balance upon final masterplan sign-off prior to executive dossier handover.",
-    baseInclude: "Everything in Complete Architecture",
+    paymentDesc:
+      "70% commencement deposit to initiate compound planning and multi-structure coordination. 30% balance upon final masterplan sign-off.",
+    baseInclude: "Everything in Residential Architecture",
     pillars: [
       {
         title: "COMPOUND & SITE MASTERPLANNING",
@@ -278,8 +322,8 @@ export const PACKAGES_DATA: PackageDetail[] = [
         details: [
           "Comprehensive site layout and building placement",
           "Vehicular driveway, parking & pedestrian circulation",
-          "Gatehouse, perimeter wall & grand entrance design"
-        ]
+          "Gatehouse, perimeter wall & entrance architecture",
+        ],
       },
       {
         title: "EXTERIOR LIGHTING & LANDSCAPE",
@@ -287,8 +331,8 @@ export const PACKAGES_DATA: PackageDetail[] = [
         details: [
           "Landscape concept design & green buffer zones",
           "Nighttime exterior illumination & lighting direction",
-          "Premium material and texture finish schedules"
-        ]
+          "Premium material and texture finish schedules",
+        ],
       },
       {
         title: "EXPANDED RENDERS & INTERIOR DIRECTION",
@@ -297,13 +341,51 @@ export const PACKAGES_DATA: PackageDetail[] = [
           "6–10 high-quality photorealistic visualisations",
           "Selected interior concept and spatial direction",
           "Up to 3 comprehensive revision rounds",
-          "Executive masterplan presentation dossier"
-        ]
-      }
+          "Executive masterplan presentation dossier",
+        ],
+      },
     ],
-    cta: "DISCUSS YOUR MASTERPLAN",
-    ctaHref: "/contact?package=res-master"
-  }
+    cta: "REQUEST A RESIDENTIAL DESIGN CONSULTATION",
+    ctaHref: "/contact?type=residential&package=res-master",
+  },
+  {
+    id: "res-luxury",
+    slugs: ["res-luxury", "luxury-residential", "luxury", "custom-villa"],
+    segment: "B2C",
+    num: "Residential & Private · Service 04",
+    name: "LUXURY RESIDENTIAL PROJECTS",
+    subtitle: "Bespoke Signature Villas & Turnkey Spatial Commissions",
+    description:
+      "Tailored end-to-end architectural design, engineering coordination, interior spatial direction, and 4K visualization for signature luxury residences and complex sites.",
+    range: "Custom Quotation",
+    startingNgn: null,
+    paymentSplit: "Milestone Based",
+    paymentDesc:
+      "Structured milestone schedule agreed upon following initial consultation and technical brief review.",
+    baseInclude: "Full Bespoke Architectural & Engineering Scope",
+    pillars: [
+      {
+        title: "BESPOKE ARCHITECTURAL & SPATIAL DESIGN",
+        sub: "Custom signature residence architecture",
+        details: [
+          "Full architectural concept, massing & bespoke detailing",
+          "Coordinated structural & MEP engineering integration",
+          "Interior spatial planning and material specification",
+        ],
+      },
+      {
+        title: "CINEMA 3D VISUALIZATION & WALKTHROUGHS",
+        sub: "Photorealistic interior, exterior & lighting studies",
+        details: [
+          "Comprehensive 4K interior & exterior render suite",
+          "Cinematic architectural walkthrough animation",
+          "Dedicated design review gates for local or diaspora clients",
+        ],
+      },
+    ],
+    cta: "REQUEST A RESIDENTIAL DESIGN CONSULTATION",
+    ctaHref: "/contact?type=residential&package=res-luxury",
+  },
 ];
 
 export function getPackageBySlug(slug: string): PackageDetail | undefined {

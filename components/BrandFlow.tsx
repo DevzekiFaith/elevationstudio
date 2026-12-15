@@ -50,7 +50,7 @@ const PROJECTS = [
         verb: "Aligning human service",
         image: "/volta_stage_5.png",
         detail:
-          "Conducted a 6-month Mindvest training alignment program to instil the premium Volta hospitality service model across all front-of-house teams.",
+          "Conducted a 6-month workforce and hospitality service alignment programme across front-of-house teams.",
       },
     ],
   },
@@ -150,7 +150,7 @@ const PROJECTS = [
         verb: "Enacting efficiency framework",
         image: "/meridian_stage_5.png",
         detail:
-          "Conducted administrative efficiency workshops for 200+ civil servants using the Mindvest framework to accelerate Meridian's digital adoption.",
+          "Conducted administrative efficiency workshops for civil service teams to accelerate Meridian's digital adoption.",
       },
     ],
   },

@@ -26,12 +26,12 @@ interface ReviewModalProps {
 }
 
 const PACKAGES = [
-  "Package 01 — The Blueprint (Brand Identity)",
-  "Package 02 — The Structure (Brand + Digital + Presence)",
-  "Package 03 — The Elevation (Brand + Digital + Space)",
-  "Package 04 — The Master Plan (Brand + Digital + Space + Culture)",
+  "Package 01 — Foundation",
+  "Package 02 — Structure",
+  "Package 03 — Elevation",
+  "Package 04 — Master Plan",
   "Custom 3D Spatial Architecture Renders",
-  "Mindvest Culture & Team Transformation",
+  "Workforce & Corporate Training",
 ];
 
 export function ReviewModal({ isOpen, onClose, onReviewSubmitted, initialTab = "form" }: ReviewModalProps) {

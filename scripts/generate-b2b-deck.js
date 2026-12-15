@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-unused-vars */
 const fs = require('fs');
 const path = require('path');
 const PDFDocument = require('pdfkit');
@@ -365,7 +366,7 @@ function generateB2BDeck() {
     .font('Helvetica')
     .fontSize(6.5)
     .text(
-      '© 2026 Elevation Studio. A subsidiary of Mindvest Global Resources LLC. Lagos — Ogun Corridor, Nigeria. Serving clients nationally & globally.',
+      '© 2026 Elevation Studio · A Zhu Cheng Group Company. Lagos — Ogun Corridor, Nigeria. Serving clients nationally & globally.',
       36,
       pageHeight - 22,
       { align: 'center', width: contentWidth }

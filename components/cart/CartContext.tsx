@@ -38,16 +38,16 @@ const CART_STORAGE_KEY = "elevation_studio_cart_v2";
 
 const DEFAULT_PRIMARY_ITEM: CartItem = {
   id: "primary-architecture",
-  title: "Complete Architectural Package — Bungalow Villa",
+  title: "Residential Architecture — Private Residence",
   category: "Architecture",
-  typology: "Bungalow Villa",
-  priceNgn: 400000,
-  priceUsd: 300,
+  typology: "Residential Architecture",
+  priceNgn: 1500000,
+  priceUsd: 1000,
   deliverables: [
-    "Working drawing sets & floor plans",
-    "Licensed structural & MEP calculations",
-    "Photorealistic 4K exterior/interior renders",
-    "Municipal planning submission compliance",
+    "Detailed floor plans, elevations & sections",
+    "Architectural façade & material direction",
+    "Photorealistic 3D exterior visualisations",
+    "Up to 2 comprehensive revision rounds",
   ],
   isPrimary: true,
 };
@@ -123,13 +123,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   ) => {
     setItems((prev) => {
       const hasPrimary = prev.some((i) => i.isPrimary);
-      const updatedPriceNgn = priceNgn ?? 400000;
-      const updatedPriceUsd = priceUsd ?? 300;
+      const updatedPriceNgn = priceNgn ?? 1500000;
+      const updatedPriceUsd = priceUsd ?? 1000;
       const updatedDeliverables = deliverables ?? [
-        "Working drawing sets & floor plans",
-        "Licensed structural & MEP calculations",
-        "Photorealistic 4K exterior/interior renders",
-        "Municipal planning submission compliance",
+        "Detailed floor plans, elevations & sections",
+        "Architectural façade & material direction",
+        "Photorealistic 3D exterior visualisations",
+        "Up to 2 comprehensive revision rounds",
       ];
 
       if (hasPrimary) {

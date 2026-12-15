@@ -113,7 +113,7 @@ const FEATURED_REVIEWS: ReviewItem[] = [
     avatar: "/testimonials/toluwanimi_alabi.png",
     headline: "Hospitality transformation from architecture to staff culture",
     quote:
-      "Most agencies give you a PDF brand guide and disappear. Elevation Studio designed our luxury identity system, engineered our custom Next.js booking engine, and then conducted 6 months of Mindvest culture training for our staff. Guest satisfaction jumped immediately.",
+      "Most agencies give you a PDF brand guide and disappear. Elevation Studio designed our luxury identity system, engineered our custom Next.js booking engine, and then conducted 6 months of corporate culture training for our staff. Guest satisfaction jumped immediately.",
     statValue: "6-Mo",
     statLabel: "Integrated Staff Culture Transformation",
     tag: "Hospitality Fit",
@@ -121,7 +121,7 @@ const FEATURED_REVIEWS: ReviewItem[] = [
     packageHref: "/packages/4",
     pills: [
       { icon: <GlobeIcon className="w-3.5 h-3.5 text-[var(--gold)]" />, label: "Next.js Engine" },
-      { icon: <UsersIcon className="w-3.5 h-3.5 text-[var(--gold)]" />, label: "Mindvest Culture" },
+      { icon: <UsersIcon className="w-3.5 h-3.5 text-[var(--gold)]" />, label: "Corporate Training" },
       { icon: <HotelIcon className="w-3.5 h-3.5 text-[var(--gold)]" />, label: "Luxury VI Hotel" },
     ],
   },

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Start a Project — Elevation Studio",
+  title: "Contact & Enquiries",
   description:
-    "Tell Elevation Studio about your brand, digital, space, or culture project.",
+    "Request a Residential Design Consultation or a Corporate Project Proposal from Elevation Studio, operating under Zhu Cheng Group.",
 };
 
 export default function ContactPage() {
@@ -13,6 +14,7 @@ export default function ContactPage() {
     <>
       <Nav />
       <ContactForm />
+      <Footer />
     </>
   );
 }

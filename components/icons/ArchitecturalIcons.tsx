@@ -191,7 +191,7 @@ export function HotelIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
-// Mindvest Workforce & Team Culture Icon
+// Workforce & Corporate Training Icon
 export function UsersIcon({ className = "w-5 h-5" }: IconProps) {
   return (
     <svg

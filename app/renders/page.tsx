@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { RENDERS } from "@/lib/rendersData";
 import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 
@@ -116,6 +117,7 @@ export default function RendersArchivePage() {
           </div>
         </div>
       </main>
+      <Footer />
     </>
   );
 }

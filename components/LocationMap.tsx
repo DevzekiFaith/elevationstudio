@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // Coordinates centered on the Ogun — Lagos Corridor (Lagos-Ibadan Expressway / Berger Corridor)
 const LOCATION_COORDS: [number, number] = [6.6852, 3.4158];
 
-export function LocationMap({ height = "420px" }: { height?: string }) {
+export function LocationMap({ height, className }: { height?: string; className?: string }) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
 
@@ -127,8 +127,10 @@ export function LocationMap({ height = "420px" }: { height?: string }) {
 
   return (
     <div
-      style={{ height }}
-      className="relative w-full rounded-none overflow-hidden bg-[#0c0c0e] shadow-2xl"
+      style={height ? { height } : undefined}
+      className={`relative w-full rounded-none overflow-hidden bg-[#0c0c0e] shadow-2xl ${
+        height ? "" : "h-[300px] sm:h-[400px] lg:h-[480px]"
+      } ${className || ""}`}
     >
       <div ref={mapRef} className="w-full h-full" style={{ zIndex: 1 }} />
 

@@ -37,7 +37,7 @@ const inMemoryReviews: ReviewItem[] = [
     rating: 5,
     packageUsed: "Package 04 — The Master Plan (Brand + Digital + Space + Culture)",
     quote:
-      "Most agencies give you a PDF brand guide and disappear. Elevation Studio designed our luxury identity system, engineered our custom Next.js booking engine, and conducted 6 months of Mindvest culture training for our hospitality staff.",
+      "Most agencies give you a PDF brand guide and disappear. Elevation Studio designed our luxury identity system, engineered our custom Next.js booking engine, and conducted 6 months of corporate culture training for our hospitality staff.",
     createdAt: "2026-08-02T14:30:00Z",
     verified: true,
   },
