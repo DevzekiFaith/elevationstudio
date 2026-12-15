@@ -6,10 +6,21 @@ import { Footer } from "@/components/Footer";
 import { StudioIntro } from "@/components/redesign/StudioIntro";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
+const DOMAIN = "https://www.elevationstudiong.com.ng";
+
 export const metadata: Metadata = {
-  title: "About Elevation Studio",
+  title: "About Elevation Studio | Architecture & Spatial Design Consultancy",
   description:
-    "Elevation Studio is an architectural, spatial design and development consultancy operating under Zhu Cheng Group across Nigeria and international diaspora markets.",
+    "Elevation Studio is an architectural, spatial design and development consultancy operating under Zhu Cheng Group across Nigeria, the diaspora, the UK, Dubai (UAE), the USA, and Europe.",
+  alternates: {
+    canonical: `${DOMAIN}/about`,
+  },
+  openGraph: {
+    title: "About Elevation Studio | Zhu Cheng Group",
+    description:
+      "Multidisciplinary architectural, spatial design and development consultancy serving Nigeria, diaspora, UK, Dubai, USA, and Europe.",
+    url: `${DOMAIN}/about`,
+  },
 };
 
 const PRACTICE_PILLARS = [

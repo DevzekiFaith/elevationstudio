@@ -5,10 +5,21 @@ import { Footer } from "@/components/Footer";
 import { PRICING_DISCLAIMER } from "@/components/CurrencyContext";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
+const DOMAIN = "https://www.elevationstudiong.com.ng";
+
 export const metadata: Metadata = {
-  title: "Services & Capabilities",
+  title: "Architectural, Spatial Design & 3D Visualization Services",
   description:
-    "Explore Elevation Studio's architectural design and development, spatial planning, engineering coordination, 3D visualization, development planning, digital platforms, and corporate training.",
+    "Architectural design and development, spatial planning, engineering coordination, 3D visualization, development planning, digital platforms, and corporate training for Nigeria, diaspora, UK, Dubai, USA, and Europe.",
+  alternates: {
+    canonical: `${DOMAIN}/services`,
+  },
+  openGraph: {
+    title: "Consultancy Services | Elevation Studio",
+    description:
+      "Architectural design, spatial planning, engineering coordination, 3D visualization, digital platforms, and corporate training.",
+    url: `${DOMAIN}/services`,
+  },
 };
 
 const SERVICES_CATALOG = [

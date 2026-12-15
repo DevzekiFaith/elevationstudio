@@ -5,10 +5,21 @@ import { Footer } from "@/components/Footer";
 import { StudioProcess } from "@/components/redesign/StudioProcess";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
+const DOMAIN = "https://www.elevationstudiong.com.ng";
+
 export const metadata: Metadata = {
-  title: "Our Process",
+  title: "Our 5-Stage Architectural & Development Process",
   description:
-    "How Elevation Studio delivers architectural design, engineering coordination, 3D visualization, and digital execution through five structured review stages.",
+    "How Elevation Studio delivers architectural design, engineering coordination, 3D visualization, and remote project execution for local and global clients.",
+  alternates: {
+    canonical: `${DOMAIN}/process`,
+  },
+  openGraph: {
+    title: "Our Process | Elevation Studio",
+    description:
+      "Five structured delivery stages from discovery and brief alignment to 3D visualization and technical documentation.",
+    url: `${DOMAIN}/process`,
+  },
 };
 
 export default function ProcessPage() {

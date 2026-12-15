@@ -6,10 +6,21 @@ import { ResidentialServices } from "@/components/ResidentialServices";
 import { PRICING_DISCLAIMER } from "@/components/CurrencyContext";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
+const DOMAIN = "https://www.elevationstudiong.com.ng";
+
 export const metadata: Metadata = {
-  title: "Residential Solutions",
+  title: "Residential Architectural Design & Diaspora Builds",
   description:
-    "Architectural design, space planning, 3D visualization, and residential masterplanning for private homeowners, property investors, and diaspora clients.",
+    "Residential architecture, space planning, 3D visualization, and estate masterplanning for private homeowners and diaspora clients in the UK, USA, Dubai, Europe, and Nigeria.",
+  alternates: {
+    canonical: `${DOMAIN}/residential`,
+  },
+  openGraph: {
+    title: "Residential Solutions | Elevation Studio",
+    description:
+      "Concept & Space Planning, Residential Architecture, Residential Masterplan, and Luxury Residential Projects for private and diaspora clients.",
+    url: `${DOMAIN}/residential`,
+  },
 };
 
 const RESIDENTIAL_PRICING_TABLE = [

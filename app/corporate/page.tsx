@@ -7,10 +7,21 @@ import { ProfessionalPartnerships } from "@/components/redesign/ProfessionalPart
 import { MarketsSelector } from "@/components/MarketsSelector";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
+const DOMAIN = "https://www.elevationstudiong.com.ng";
+
 export const metadata: Metadata = {
-  title: "Corporate & Institutional Solutions",
+  title: "Corporate & Institutional Architecture, Digital & 3D Solutions",
   description:
-    "Structured corporate and institutional engagement packages—Foundation, Structure, Elevation, and Master Plan—plus tailored proposals for property developers, construction companies, and organisations.",
+    "Corporate engagement packages—Foundation, Structure, Elevation, and Master Plan—for property developers, construction companies, and institutions in Nigeria, the UK, Dubai, the USA, and Europe.",
+  alternates: {
+    canonical: `${DOMAIN}/corporate`,
+  },
+  openGraph: {
+    title: "Corporate & Institutional Solutions | Elevation Studio",
+    description:
+      "Structured corporate packages and tailored proposals for developers, commercial organisations, and institutions.",
+    url: `${DOMAIN}/corporate`,
+  },
 };
 
 export default function CorporatePage() {

@@ -49,36 +49,50 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(DOMAIN),
   title: {
-    default: "Elevation Studio — Architectural Design, Spatial Planning & Development Consultancy",
+    default:
+      "Elevation Studio — Architectural Design, Spatial Planning & 3D Visualization | Nigeria, UK, Dubai, USA & Europe",
     template: "%s | Elevation Studio",
   },
   description:
-    "Elevation Studio is an architectural, spatial design and development consultancy under Zhu Cheng Group. Delivering residential architecture, commercial and residential development planning, engineering coordination, 3D visualization, digital platforms, and corporate training.",
+    "Elevation Studio is an architectural, spatial design and development consultancy under Zhu Cheng Group. Serving clients across Nigeria, the Nigerian diaspora, the UK, Dubai (UAE), the USA, and Europe with architectural design, spatial planning, engineering coordination, 3D visualization, digital platforms, and corporate training.",
   keywords: [
     "Elevation Studio",
-    "Elevation Studio Nigeria",
     "Zhu Cheng Group",
-    "Architectural design and development Nigeria",
-    "Spatial planning and design Lagos",
-    "Engineering coordination Nigeria",
-    "3D architectural visualization Lagos",
-    "Residential architecture Nigeria",
+    "Architectural design Nigeria",
+    "Architectural design studio Lagos",
+    "Spatial design and development consultancy",
+    "3D architectural visualization Nigeria",
+    "3D architectural rendering UK Dubai USA Europe",
+    "Diaspora architectural design Nigeria",
+    "Remote architectural consultancy Nigeria",
+    "Luxury residential architecture Nigeria",
     "Residential masterplan Nigeria",
     "Commercial development planning Lagos",
-    "Diaspora architectural consultancy Nigeria",
-    "Branding and digital platforms Nigeria",
+    "Outsourced 3D rendering studio UK USA Dubai Europe",
+    "BIM and engineering coordination consultancy",
+    "Architectural visualization partner Dubai London New York",
+    "Corporate branding and digital platforms Nigeria",
     "Workforce and corporate training",
   ],
   authors: [{ name: "Elevation Studio" }],
   creator: "Elevation Studio · Zhu Cheng Group",
   publisher: "Zhu Cheng Group",
+  category: "Architecture & Spatial Design",
   alternates: {
     canonical: DOMAIN,
+    languages: {
+      "en": DOMAIN,
+      "en-NG": DOMAIN,
+      "en-GB": DOMAIN,
+      "en-US": DOMAIN,
+      "en-AE": DOMAIN,
+    },
   },
   openGraph: {
-    title: "Elevation Studio — Architectural, Spatial Design & Development Consultancy",
+    title:
+      "Elevation Studio — Architectural, Spatial Design & Development Consultancy",
     description:
-      "Architectural design and development, spatial planning, engineering coordination, 3D visualization, digital platforms, and corporate training. Operating under Zhu Cheng Group.",
+      "Architectural design and development, spatial planning, engineering coordination, 3D visualization, digital platforms, and corporate training for Nigeria, diaspora, UK, Dubai, USA, and Europe.",
     url: DOMAIN,
     siteName: "Elevation Studio",
     locale: "en_US",
@@ -94,9 +108,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elevation Studio — Architectural, Spatial Design & Development Consultancy",
+    title:
+      "Elevation Studio — Architectural, Spatial Design & Development Consultancy",
     description:
-      "Architectural design and development, spatial planning, engineering coordination, and 3D visualization under Zhu Cheng Group.",
+      "Architectural design, spatial planning, engineering coordination & 3D visualization serving Nigeria, diaspora, UK, Dubai, USA & Europe.",
     images: [`${DOMAIN}/renders/modern_5bed_alternative_materials.jpg`],
   },
   icons: {
@@ -137,7 +152,7 @@ const jsonLd = {
       telephone: "+2349119059859",
       email: ["elevationstudios01@gmail.com"],
       priceRange: "₦750,000 - ₦18,000,000+",
-      currenciesAccepted: "NGN, USD, GBP",
+      currenciesAccepted: "NGN, USD, GBP, EUR, AED",
       paymentAccepted: "Bank Transfer, Wire",
       address: {
         "@type": "PostalAddress",
@@ -154,7 +169,10 @@ const jsonLd = {
       areaServed: [
         { "@type": "Country", name: "Nigeria" },
         { "@type": "Country", name: "United Kingdom" },
+        { "@type": "Country", name: "United Arab Emirates" },
+        { "@type": "City", name: "Dubai" },
         { "@type": "Country", name: "United States" },
+        { "@type": "Continent", name: "Europe" },
         { "@type": "Country", name: "Canada" },
       ],
       parentOrganization: {
@@ -164,7 +182,14 @@ const jsonLd = {
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
           opens: "08:00",
           closes: "18:00",
         },
@@ -178,6 +203,110 @@ const jsonLd = {
         "Branding and Digital Platforms",
         "Workforce and Corporate Training",
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Elevation Studio Residential & Corporate Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Concept & Space Planning",
+              description:
+                "Conceptual floor layouts, spatial zoning, and architectural façade direction.",
+            },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 750000,
+              priceCurrency: "NGN",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Residential Architecture",
+              description:
+                "Private residential architectural design, elevations, sections, and 3D visualisations.",
+            },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 1500000,
+              priceCurrency: "NGN",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Residential Masterplan",
+              description:
+                "Multi-building residential compounds, site coordination, gatehouse, landscape, and lighting concepts.",
+            },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 4500000,
+              priceCurrency: "NGN",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Corporate Foundation",
+              description:
+                "Corporate brand identity system, typography, colour specifications, and guidelines.",
+            },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 750000,
+              priceCurrency: "NGN",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Corporate Structure",
+              description:
+                "Corporate brand identity, custom digital platform, and search visibility.",
+            },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 2000000,
+              priceCurrency: "NGN",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Corporate Elevation",
+              description:
+                "Integrated brand identity, digital platform, architectural spatial design, and 3D visualization.",
+            },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 6000000,
+              priceCurrency: "NGN",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Corporate Master Plan",
+              description:
+                "End-to-end architecture, digital engineering, brand governance, and workforce training.",
+            },
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: 18000000,
+              priceCurrency: "NGN",
+            },
+          },
+        ],
+      },
     },
     {
       "@type": "WebSite",
@@ -185,7 +314,7 @@ const jsonLd = {
       url: DOMAIN,
       name: "Elevation Studio",
       description:
-        "Architectural, spatial design and development consultancy under Zhu Cheng Group.",
+        "Architectural, spatial design and development consultancy serving Nigeria, diaspora, UK, Dubai, USA, and Europe under Zhu Cheng Group.",
       publisher: {
         "@id": `${DOMAIN}/#organization`,
       },
