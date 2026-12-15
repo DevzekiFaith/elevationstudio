@@ -135,7 +135,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
                 </div>
 
                 {/* Monumental Title */}
-                <h1 className="font-bebas text-4xl sm:text-5xl lg:text-6xl text-white tracking-wider leading-none mb-2">
+                <h1 className="font-bebas text-3xl sm:text-5xl lg:text-6xl text-white tracking-wider leading-none mb-2 break-words">
                   {pkg.name}
                 </h1>
 

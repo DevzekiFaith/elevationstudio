@@ -198,7 +198,7 @@ export function RenderGallery() {
 
               <div className="grid grid-cols-1 md:grid-cols-12 overflow-y-auto">
                 {/* Image Column */}
-                <div className="md:col-span-7 relative min-h-[320px] md:min-h-[520px] bg-black">
+                <div className="md:col-span-7 relative min-h-[240px] sm:min-h-[320px] md:min-h-[520px] bg-black">
                   <Image
                     src={selectedRender.image}
                     alt={selectedRender.title}

@@ -10,7 +10,7 @@ import { ParallaxLayer } from "@/components/ParallaxLayer";
 export function HeroRedesign() {
   return (
     <section
-      className="hero relative min-h-[90vh] sm:min-h-[94vh] flex flex-col justify-between pt-24 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 md:px-10 lg:px-14 xl:px-18 2xl:px-22 overflow-hidden bg-[#060608] text-white w-full"
+      className="hero relative min-h-[90vh] sm:min-h-[94vh] flex flex-col justify-between pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-6 md:px-10 lg:px-14 xl:px-18 2xl:px-22 overflow-hidden bg-[#060608] text-white w-full"
       data-bg="dark"
     >
       {/* Background Parallax Depth & Ambient Orbs */}

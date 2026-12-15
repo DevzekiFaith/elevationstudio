@@ -75,24 +75,27 @@ export function Nav() {
             onClick={() => setMobileMenuOpen(false)}
           >
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[var(--gold)] group-hover:scale-125 transition-transform duration-300" />
-            <span className="font-bebas text-base sm:text-xl lg:text-2xl tracking-[2px] sm:tracking-[2.5px] text-white leading-none">
+            <span className="font-bebas text-base sm:text-xl xl:text-2xl tracking-[2px] sm:tracking-[2.5px] text-white leading-none">
               ELEVATION <span className="text-[var(--gold)]">STUDIO</span>
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center justify-center">
+          {/* Desktop & Tablet Navigation */}
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center justify-center min-w-0">
             <ul
-              className="relative flex items-center gap-0.5 p-1 bg-white/[0.03] rounded-none"
+              className="relative flex items-center gap-0.5 xl:gap-1.5 p-1 bg-white/[0.03] rounded-none"
               onMouseLeave={() => setHoveredIndex(null)}
             >
               {NAV_ITEMS.map((item, idx) => {
                 const active = isActive(item.href);
                 return (
-                  <li key={item.href} className="relative">
+                  <li
+                    key={item.href}
+                    className={`relative ${item.href === "/" ? "hidden xl:block" : ""}`}
+                  >
                     <Link
                       href={item.href}
-                      className="relative z-10 block px-2.5 py-1.5 font-mono text-[10px] font-medium tracking-widest uppercase transition-colors duration-300 whitespace-nowrap"
+                      className="relative z-10 block px-2 xl:px-3 py-1.5 font-mono text-[9.5px] xl:text-[10.5px] font-medium tracking-wider xl:tracking-widest uppercase transition-colors duration-300 whitespace-nowrap"
                       style={{
                         color: active
                           ? "var(--gold)"
@@ -120,24 +123,6 @@ export function Nav() {
                   </li>
                 );
               })}
-            </ul>
-          </nav>
-
-          {/* Tablet Condensed Navigation (lg to xl) */}
-          <nav aria-label="Tablet Navigation" className="hidden lg:flex xl:hidden items-center justify-center">
-            <ul className="flex items-center gap-1 p-1 bg-white/[0.03]">
-              {NAV_ITEMS.filter((i) => i.href !== "/").map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`block px-2 py-1.5 font-mono text-[9.5px] tracking-wider uppercase transition-colors whitespace-nowrap ${
-                      isActive(item.href) ? "text-[var(--gold)]" : "text-white/70 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
             </ul>
           </nav>
 

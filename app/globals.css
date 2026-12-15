@@ -147,24 +147,7 @@ body:hover .cursor {
   opacity: 1;
 }
 
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  padding: 20px var(--gutter);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  backdrop-filter: blur(8px);
-}
-
-@media (max-width: 1024px) {
-  nav {
-    padding: 16px 24px;
-  }
-}
+/* Legacy nav element rules removed so Tailwind utility classes control <nav> cleanly */
 
 .nav-logo {
   font-family: var(--font-bebas), sans-serif;

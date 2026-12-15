@@ -196,7 +196,7 @@ export default async function RenderDetailPage({ params }: PageProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <Link
               href={`/renders/${prevRender.id}`}
-              className="p-4 sm:p-6 bg-[#0e0e10] border border-[#333336] hover:border-[var(--gold-border)] rounded-[4px] transition-all group flex flex-col gap-2"
+              className="min-w-0 p-4 sm:p-6 bg-[#0e0e10] border border-[#333336] hover:border-[var(--gold-border)] rounded-[4px] transition-all group flex flex-col gap-2"
             >
               <span className="font-mono text-[10px] tracking-widest text-[var(--muted)] uppercase group-hover:text-[var(--gold)] transition-colors">
                 ← PREVIOUS SPATIAL CONCEPT
@@ -208,7 +208,7 @@ export default async function RenderDetailPage({ params }: PageProps) {
 
             <Link
               href={`/renders/${nextRender.id}`}
-              className="p-4 sm:p-6 bg-[#0e0e10] border border-[#333336] hover:border-[var(--gold-border)] rounded-[4px] transition-all group flex flex-col sm:items-end sm:text-right gap-2"
+              className="min-w-0 p-4 sm:p-6 bg-[#0e0e10] border border-[#333336] hover:border-[var(--gold-border)] rounded-[4px] transition-all group flex flex-col sm:items-end sm:text-right gap-2"
             >
               <span className="font-mono text-[10px] tracking-widest text-[var(--muted)] uppercase group-hover:text-[var(--gold)] transition-colors">
                 NEXT SPATIAL CONCEPT →
